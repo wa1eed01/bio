@@ -32,9 +32,45 @@ html[data-theme=dark] .video-icon{background:#482e35;color:#ff9ea8}
 @media(max-width:720px){header{padding:9px 16px;flex-wrap:nowrap;align-items:center}header nav{order:0;width:auto;gap:15px;flex:1;min-width:0}header nav a{padding:12px 0}.theme{order:1}.day-card h3{min-height:0}.file-row,.video-row{padding:13px;gap:10px}.file-icon,.video-icon{width:38px;height:38px;flex-basis:38px}.file-text h3{font-size:16px}.file-row .mini-link,.video-row .mini-link{font-size:12px}.resource-section .section-head{flex-wrap:wrap}}
 .toolkit-card{min-height:123px}.toolkit-card p{margin:6px 0 11px}.toolkit-summary{margin-top:15px}.quiz-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.quiz-config select,.search-box,textarea,.answer-row input{display:block;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:11px 12px;font:inherit}.quiz-config label,label[for=lang],label[for=flash-topic],label[for=tool-category],label[for=note-day],label[for=note-text],label[for=issue-topic],label[for=issue-detail]{display:block;font-weight:650;margin:0 0 6px}textarea{resize:vertical;margin:0 0 14px;min-height:110px}.challenge{margin:14px 0}.challenge h3{margin-top:13px}.codebox{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font-size:14px;margin:12px 0;line-height:1.55}.answer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.good-label{color:var(--good);font-weight:700}.error-label{color:var(--danger);font-weight:650}details summary{cursor:pointer;color:var(--accent);font-weight:650;padding:7px 0}details p{margin-top:8px}.flash-card{margin:18px 0 15px;min-height:300px;display:flex;flex-direction:column}.flash-content{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:190px;padding:20px 8px}.flash-content h2{font-size:32px}.flash-content p{font-size:18px;max-width:600px;margin:10px auto}.flash-actions{justify-content:center}.search-box{margin-bottom:18px}.term h3{margin:0}.term p{margin-top:8px}.clock{font-variant-numeric:tabular-nums;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:20px}.timer-warning{color:var(--danger)}.score-row{margin:14px 0}.foundation-tabs{margin-bottom:15px}header nav{flex-wrap:nowrap;gap:clamp(12px,2.4vw,30px)}header nav a{white-space:nowrap}.card a:focus-visible,button:focus-visible{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:720px){.quiz-config{grid-template-columns:1fr}.answer-row{grid-template-columns:1fr}.flash-content h2{font-size:26px}header nav{overflow-x:auto}.flash-actions{flex-wrap:wrap}}
 
+
+/* Phone and small-tablet navigation */
+.mobile-menu-toggle,.mobile-current,.mobile-menu-scrim{display:none}
+@media(max-width:820px){
+  header{height:64px;min-height:64px;padding:0 16px;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;justify-content:flex-start}
+  .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;background:transparent;border:1px solid #6b9999;color:white;border-radius:10px}
+  .menu-bars{width:20px;height:14px;position:relative;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  .menu-bars::after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:2px solid currentColor;transform:translateY(-50%)}
+  .mobile-current{display:block;flex:1;min-width:0;font-size:16px;font-weight:700;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header .theme{order:0;margin-left:auto;width:44px;height:44px;flex:0 0 44px}
+  header nav{display:none;position:fixed;top:64px;bottom:0;left:0;width:min(310px, calc(100vw - 36px));padding:14px 14px 26px;background:var(--nav);box-shadow:8px 0 28px #0005;overflow-y:auto;overflow-x:hidden;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;z-index:12;white-space:normal}
+  header.menu-open nav{display:flex}
+  header nav a{display:block;font-size:15px;padding:13px 14px;border:0;border-left:3px solid transparent;border-radius:6px;white-space:normal}
+  header nav a.active{background:#ffffff14;border-left-color:#79ddc0;color:white}
+  .mobile-menu-scrim{position:fixed;inset:64px 0 0;background:#0008;border:0;z-index:11;width:100%;padding:0}
+  header.menu-open .mobile-menu-scrim{display:block}
+  .layout{display:block}aside{display:none}
+  main{padding:18px 15px 40px}
+  .hero{padding:25px 20px}
+  .hero h1{font-size:clamp(29px,7.1vw,42px);line-height:1.1}
+  .hero p{font-size:16px;line-height:1.6}
+  .hero .eyebrow{font-size:11px;letter-spacing:.12em}
+  .hero-credit{font-size:14px!important;overflow-wrap:anywhere}
+  .hero-actions{gap:10px}
+  .hero-actions .button{min-height:44px}
+  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:12px 9px;min-width:0}
+  .stat span{font-size:12px;line-height:1.4;display:block;margin-top:6px}
+  .section-head{flex-wrap:wrap}
+}
+@media(max-width:400px){
+  .hero-actions .button{width:100%;font-size:14px;text-align:center;padding:11px 10px}
+  .hero-credit a{display:inline-block}
+  .archive-notice{padding:13px 14px}
+}
+
 </style></head>
 <body>
-<header><nav aria-label="Main navigation"><a href="#home" data-nav="home">Overview</a><a href="#learn" data-nav="learn">Materials</a><a href="#practice" data-nav="practice">Practice</a><a href="#toolkit" data-nav="toolkit">Study toolkit</a><a href="#plan" data-nav="plan">Study plan</a><a href="#resources" data-nav="resources">Resources</a></nav><button id="theme" class="theme" aria-label="Toggle colour theme" title="Toggle colour theme">☾</button></header>
+<header><button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button><span id="mobile-current" class="mobile-current">Overview</span><nav id="main-nav" aria-label="Main navigation"><a href="#home" data-nav="home">Overview</a><a href="#learn" data-nav="learn">Materials</a><a href="#practice" data-nav="practice">Practice</a><a href="#toolkit" data-nav="toolkit">Study toolkit</a><a href="#plan" data-nav="plan">Study plan</a><a href="#resources" data-nav="resources">Resources</a></nav><button id="mobile-menu-scrim" class="mobile-menu-scrim" type="button" aria-label="Close navigation menu" tabindex="-1"></button><button id="theme" class="theme" aria-label="Toggle colour theme" title="Toggle colour theme">☾</button></header>
 <div class="layout"><aside id="sidebar"><span class="eyebrow">STAGE 2</span><p class="side-title">Introduction to<br>Bioinformatics</p><div id="side-progress"></div><div id="day-nav"></div><div class="side-bottom"><strong>Created by Waleed Turki Alotaibi</strong><p><a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a></p><small>Independent student initiative<br>Previous cohort: January 2026</small></div></aside><main id="main" tabindex="-1" aria-live="polite"></main></div>
 <footer><span>Created by Waleed Turki Alotaibi · <a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a></span><span>Independent study resource · Not an official KAUST Academy website</span></footer>
 <noscript>Please enable JavaScript to use the lessons and practice questions.</noscript>
@@ -514,7 +550,37 @@ function mistakesPage(){const items=allQuestions.filter(q=>Object.hasOwn(mistake
 function plan(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Suggested preparation schedule</span><h1>9-day study plan</h1><p class="muted">A flexible plan, not an academy deadline. Allow roughly 1–3 focused hours a day, adapting to your starting point. Check off each task only when you can explain or perform it independently.</p></div><div class="progress-label"><span>Plan progress</span><strong>${checklist.length}/9</strong></div><div class="progress-bar"><span style="width:${checklist.length/9*100}%"></span></div><div class="plan-list">${plans.map((p,i)=>`<article class="plan-item ${checklist.includes(i)?'done':''}"><input type="checkbox" id="plan-${i}" ${checklist.includes(i)?'checked':''}><label for="plan-${i}"><h3>${safe(p[0])}</h3><p>${safe(p[1])}</p></label><span class="tag">${safe(p[2])}</span></article>`).join('')}</div><p class="muted small">Progress is stored locally on this browser only.</p>`;plans.forEach((_,i)=>document.getElementById('plan-'+i).onchange=e=>{checklist=e.target.checked?[...new Set([...checklist,i])]:checklist.filter(x=>x!==i);store('bog-plan',checklist);plan();document.getElementById('plan-'+i).focus()})}
 function resources(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Further learning</span><h1>Trusted resources</h1><p class="muted">Use the academy's original materials for the exact curriculum. The external databases and tutorials below help you practise independently.</p></div><div class="resources">${GUIDE.sources.map(s=>`<a class="resource" target="_blank" rel="noopener" href="${safe(s[2])}"><div><h3>${safe(s[0])}</h3><p>${safe(s[1])}</p></div><span class="mini-link">Open</span></a>`).join('')}</div><div class="notice"><strong>Content &amp; corrections</strong><p>The materials link directly to the official January 2026 curriculum. Supplementary videos are independently selected. Practice questions are newly authored, not official assessment questions. Check your upcoming cohort's instructions.</p><p>Created by Waleed Turki Alotaibi · <a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a>.</p></div>`}
 function render(){stopTimer();let route=location.hash.slice(1)||'home';let i=/^day-[1-4]$/.test(route)?Number(route.slice(-1))-1:-1;let active=i>=0?'learn':toolkitLinks.some(x=>x[0]===route)&&route!=='practice'?'toolkit':route;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===active));dayNav(i);if(i>=0)day(i);else if(route==='learn')learn();else if(route==='practice'){quiz=null;if(pendingRetry){pendingRetry=false;startQuiz('all','practice',200,'all','auto',true)}else if(pendingTopic!==null){const topic=pendingTopic;pendingTopic=null;startQuiz(topic,'practice',50)}else practice()}else if(route==='plan')plan();else if(route==='resources')resources();else if(route==='toolkit')toolkit();else if(route==='foundations')foundations();else if(route==='challenges')challenges();else if(route==='mistakes')mistakesPage();else if(route==='flashcards')flashcards();else if(route==='glossary')glossary();else if(route==='notes')notes();else if(route==='tools')toolsPage();else if(route==='feedback')feedback();else home();window.scrollTo(0,0);root.focus({preventScroll:true})}
-window.addEventListener('hashchange',render);render();
+// Accessible mobile navigation; desktop navigation remains unchanged.
+const mobileHeader=document.querySelector('header');
+const mobileMenuButton=document.getElementById('mobile-menu-toggle');
+const mobileNav=document.getElementById('main-nav');
+const mobileBreakpoint=window.matchMedia('(max-width:820px)');
+function closeMobileMenu(restoreFocus=false){
+  mobileHeader.classList.remove('menu-open');
+  mobileMenuButton.setAttribute('aria-expanded','false');
+  mobileMenuButton.setAttribute('aria-label','Open navigation menu');
+  if(restoreFocus&&mobileBreakpoint.matches) mobileMenuButton.focus();
+}
+function syncMobileMenu(){
+  const active=mobileNav.querySelector('a.active');
+  document.getElementById('mobile-current').textContent=active?active.textContent:'Overview';
+  mobileNav.querySelectorAll('a').forEach(a=>{
+    if(a===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  closeMobileMenu();
+}
+mobileMenuButton.addEventListener('click',()=>{
+  if(mobileHeader.classList.contains('menu-open')){closeMobileMenu();return;}
+  mobileHeader.classList.add('menu-open');
+  mobileMenuButton.setAttribute('aria-expanded','true');
+  mobileMenuButton.setAttribute('aria-label','Close navigation menu');
+  (mobileNav.querySelector('a.active')||mobileNav.querySelector('a')).focus();
+});
+document.getElementById('mobile-menu-scrim').addEventListener('click',()=>closeMobileMenu(true));
+mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMobileMenu(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileHeader.classList.contains('menu-open'))closeMobileMenu(true)});
+mobileBreakpoint.addEventListener('change',()=>closeMobileMenu());
+window.addEventListener('hashchange',()=>{render();syncMobileMenu()});render();syncMobileMenu();
 
 </script>
 </body></html>
