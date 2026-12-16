@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Independent KAUST Academy Bioinformatics Stage 2 resource hub based on the previous cohort, January 2026."><title>KAUST Academy | Bioinformatics Stage 2 Study Guide</title><style>
+:root{color-scheme:light;--bg:#f5f7f8;--panel:white;--ink:#15313a;--muted:#5c7078;--line:#dce5e8;--accent:#087b70;--accent2:#e4f4ee;--nav:#11333b;--hero:#0e3c40;--hero-ink:#f5fffc;--code:#162c33;--code-ink:#e4f7ee;--danger:#a93440;--good:#087b70;--shadow:0 12px 40px rgba(16,44,52,.06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif}
+html[data-theme=dark]{color-scheme:dark;--bg:#101e24;--panel:#172b32;--ink:#e5f2ef;--muted:#abc1c7;--line:#314850;--accent:#6bd7bd;--accent2:#203f3c;--nav:#0d2026;--hero:#17454a;--code:#0b1c23;--danger:#ff9ea8;--good:#6bd7bd;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,select{font:inherit}button,a,select,input{outline-offset:4px}button{cursor:pointer}header{height:77px;display:flex;align-items:center;justify-content:space-between;padding:0 4.4%;background:var(--nav);color:white;gap:24px;position:sticky;top:0;z-index:10}header a{color:#d6e5e5}header nav{display:flex;gap:25px;align-items:center}header nav a{font-size:14px;font-weight:620;padding:25px 0;border-bottom:3px solid transparent}header nav a.active{color:white;border-bottom-color:#79ddc0} .brand{display:flex;gap:11px;align-items:center;color:white;font-weight:750;line-height:1.15;letter-spacing:-.02em}.brand:hover{text-decoration:none}.brandmark{background:#d5f3e5;color:#184a44;border-radius:13px;font-size:29px;display:grid;place-items:center;width:43px;height:43px;letter-spacing:-.12em;position:relative}.brandmark span{color:#169983}.brand-sub{display:block;font-size:10px;letter-spacing:.19em;margin-top:5px;color:#abd8cc;font-weight:700}.theme{background:transparent;border:1px solid #6b9999;color:white;border-radius:50%;width:40px;height:40px;font-size:24px;line-height:1;flex-shrink:0}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1470px;margin:0 auto;min-height:calc(100vh - 145px)}aside{padding:37px 23px 30px;border-right:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:750;color:var(--accent);text-transform:uppercase}.side-title{font-size:20px;line-height:1.3;font-weight:780;margin:10px 0 23px;letter-spacing:-.04em}.side-link{display:flex;gap:12px;padding:13px 9px;color:var(--muted);font-size:14px;line-height:1.4;border-radius:8px;margin:5px 0;align-items:center}.side-link.active,.side-link:hover{background:var(--accent2);color:var(--accent);text-decoration:none}.day-dot{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:13px;background:var(--panel);color:var(--accent)}.side-bottom{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.side-bottom p{text-align:left;margin:6px 0}main{padding:32px 40px 60px;min-width:0;max-width:1140px;width:100%;margin:0 auto}main:focus{outline:none}.hero{background:var(--hero);color:var(--hero-ink);padding:40px 40px 37px;border-radius:20px;position:relative;overflow:hidden}.hero .eyebrow{color:#9de4d3}.hero h1{font-size:clamp(36px,5vw,59px);line-height:1.03;letter-spacing:-.055em;margin:14px 0 16px;max-width:730px}.hero p{max-width:650px;color:#c8e1dc;font-size:17px}.hero .button{background:#a4efd7;color:#103d39;border-color:transparent}.hero .secondary{background:transparent;color:white;border:1px solid #78a5a0}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}.button{display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--accent);background:var(--accent);color:var(--panel);padding:10px 18px;border-radius:9px;font-weight:700;cursor:pointer;text-decoration:none}.button:hover{filter:brightness(.95);text-decoration:none}.button.secondary{background:transparent;color:var(--accent);border:1px solid var(--line)}.button:disabled{opacity:.5;cursor:not-allowed}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:33px 0 15px}h1{font-size:clamp(31px,4.5vw,46px);line-height:1.15;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:25px;letter-spacing:-.035em;line-height:1.25;margin:0 0 10px}h3{font-size:18px;line-height:1.35;margin:0 0 9px;letter-spacing:-.018em}p{margin:8px 0 15px}.muted{color:var(--muted)}.section-head h2{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:var(--shadow);color:var(--ink)}a.card:hover{border-color:var(--accent);text-decoration:none}.card p{font-size:15px;color:var(--muted)}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.tag{font-size:12px;font-weight:750;color:var(--accent);background:var(--accent2);border-radius:6px;padding:4px 8px}.arabic{font-size:14px;line-height:1.9;color:var(--muted);direction:rtl;text-align:left}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.progress-bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}.progress-bar span{display:block;height:100%;background:var(--accent);border-radius:8px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.small{font-size:13px}.notice{border-left:4px solid var(--accent);background:var(--accent2);border-radius:0 8px 8px 0;padding:13px 17px;margin:17px 0}.notice p{margin:3px 0}.lesson{background:var(--panel);padding:22px 25px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.lesson h3{font-size:19px}.lesson p{margin:0 0 11px}.lesson .arabic{border-top:1px solid var(--line);padding-top:10px;margin:0;text-align:right}.page-intro{margin-bottom:25px}.page-intro .arabic{text-align:left}.codebox{border-radius:11px;background:var(--code);color:var(--code-ink);overflow:hidden;margin:14px 0}.codeheader{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#ffffff0d;color:#bcd5d3;font-size:13px}.copy{font-size:13px;border:1px solid #769596;border-radius:6px;background:transparent;color:white;padding:4px 9px}pre{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;padding:15px 18px;margin:0;overflow:auto;white-space:pre}details{border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin-top:13px}summary{cursor:pointer;font-weight:650;color:var(--accent)}details p{margin-bottom:0}.question-card{max-width:790px}.question-card h2{font-size:24px;line-height:1.35;margin:15px 0}.option{width:100%;text-align:left;display:flex;gap:14px;align-items:center;margin:9px 0;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--ink);line-height:1.4}.option:hover:not(:disabled){border-color:var(--accent)}.option.selected{border-color:var(--accent);background:var(--accent2)}.option.correct{border-color:var(--good);background:var(--accent2);color:var(--good)}.option.incorrect{border-color:var(--danger);color:var(--danger)}.option:disabled{cursor:default}.letter{font-weight:750;flex-shrink:0;display:grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:6px;font-size:13px}.score{font-size:62px;font-weight:780;letter-spacing:-.08em;color:var(--accent);line-height:1.15}.plan-list{display:grid;gap:10px}.plan-item{display:flex;gap:15px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px}.plan-item input{width:21px;height:21px;accent-color:var(--accent);margin-top:3px;flex-shrink:0}.plan-item label{flex-grow:1;cursor:pointer}.plan-item label p{margin:5px 0 0;color:var(--muted);font-size:14px}.plan-item.done h3{text-decoration:line-through;color:var(--muted)}.resources{display:grid;gap:11px}.resource{display:flex;justify-content:space-between;align-items:center;gap:15px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px;color:var(--ink)}.resource h3{margin:0 0 4px}.resource p{margin:0;font-size:14px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);padding:20px 4.4%;border-top:1px solid var(--line)}select{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:10px 13px;border-radius:8px;max-width:100%}.question-config{display:flex;flex-wrap:wrap;align-items:end;gap:15px;margin-top:20px}.question-config label{display:block;font-size:14px;color:var(--muted);font-weight:650;margin-bottom:5px}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.stat strong{font-size:28px;display:block;line-height:1.1;color:var(--accent)}.stat span{font-size:13px;color:var(--muted)}.mini-link{font-size:14px;font-weight:700}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+@media(max-width:950px){header{gap:15px;padding:0 3%}header nav{gap:13px}.layout{grid-template-columns:205px 1fr}aside{padding:25px 12px}main{padding:25px 22px 45px}.hero{padding:30px}}@media(max-width:720px){header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 16px 0;gap:8px}.brand{order:0}.theme{order:1;margin-left:auto}header nav{order:2;width:100%;overflow-x:auto;gap:18px;white-space:nowrap}header nav a{padding:9px 0 12px}.layout{display:block}aside{display:none}main{padding:20px 15px 40px}.hero{padding:27px 22px}.hero h1{font-size:38px}.grid{grid-template-columns:1fr}.card{padding:18px}.stat{padding:12px}.stat strong{font-size:24px}footer{flex-direction:column;gap:4px;padding:16px}.resource{align-items:flex-start}.lesson{padding:18px}.section-head{align-items:flex-start}.question-config{display:grid;align-items:start}.stat-row{gap:7px}}
+.brandmark{display:inline-flex;justify-content:center;align-items:center}
+.hero .button.secondary{color:#fff;background:transparent;border-color:#78a5a0}
+header{justify-content:space-between}
+header nav{gap:30px}
+.hero-credit{font-size:15px!important;margin-top:18px}
+.hero-credit a{color:#a4efd7;text-decoration:underline;text-underline-offset:3px}
+.archive-notice{display:grid;gap:4px;padding:15px 18px;margin:17px 0 22px;border:1px solid #b8923e;background:#fff4d8;color:#684b0f;border-radius:10px;font-size:14px;line-height:1.5}
+html[data-theme=dark] .archive-notice{background:#3e3525;color:#f6d99b;border-color:#a88a4d}
+.card-resources{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;font-size:13px;color:var(--muted)}
+.card-resources span{padding:3px 7px;border:1px solid var(--line);border-radius:6px}
+.day-card h3{min-height:2.7em}
+.resource-section{margin:25px 0 30px}
+.resource-section h2{margin-bottom:13px}
+.resource-section .section-head{margin-bottom:13px}
+.file-row,.video-row{justify-content:flex-start;align-items:center;gap:14px}
+.file-icon,.video-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:9px;background:var(--accent2);color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.03em}
+.video-icon{background:#fce5e5;color:#a32e2e;font-size:16px}
+html[data-theme=dark] .video-icon{background:#482e35;color:#ff9ea8}
+.file-text{flex:1;min-width:0}
+.file-row .mini-link,.video-row .mini-link{flex-shrink:0;text-align:right}
+.video-row .video-channel{font-weight:650;font-size:13px}
+.unavailable{opacity:.8}
+.day-actions{padding:20px 0 0;border-top:1px solid var(--line)}
+.side-bottom p{margin:6px 0}
+@media(max-width:720px){header{padding:9px 16px;flex-wrap:nowrap;align-items:center}header nav{order:0;width:auto;gap:15px;flex:1;min-width:0}header nav a{padding:12px 0}.theme{order:1}.day-card h3{min-height:0}.file-row,.video-row{padding:13px;gap:10px}.file-icon,.video-icon{width:38px;height:38px;flex-basis:38px}.file-text h3{font-size:16px}.file-row .mini-link,.video-row .mini-link{font-size:12px}.resource-section .section-head{flex-wrap:wrap}}
+.toolkit-card{min-height:123px}.toolkit-card p{margin:6px 0 11px}.toolkit-summary{margin-top:15px}.quiz-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.quiz-config select,.search-box,textarea,.answer-row input{display:block;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:11px 12px;font:inherit}.quiz-config label,label[for=lang],label[for=flash-topic],label[for=tool-category],label[for=note-day],label[for=note-text],label[for=issue-topic],label[for=issue-detail]{display:block;font-weight:650;margin:0 0 6px}textarea{resize:vertical;margin:0 0 14px;min-height:110px}.challenge{margin:14px 0}.challenge h3{margin-top:13px}.codebox{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font-size:14px;margin:12px 0;line-height:1.55}.answer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.good-label{color:var(--good);font-weight:700}.error-label{color:var(--danger);font-weight:650}details summary{cursor:pointer;color:var(--accent);font-weight:650;padding:7px 0}details p{margin-top:8px}.flash-card{margin:18px 0 15px;min-height:300px;display:flex;flex-direction:column}.flash-content{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:190px;padding:20px 8px}.flash-content h2{font-size:32px}.flash-content p{font-size:18px;max-width:600px;margin:10px auto}.flash-actions{justify-content:center}.search-box{margin-bottom:18px}.term h3{margin:0}.term p{margin-top:8px}.clock{font-variant-numeric:tabular-nums;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:20px}.timer-warning{color:var(--danger)}.score-row{margin:14px 0}.foundation-tabs{margin-bottom:15px}header nav{flex-wrap:nowrap;gap:clamp(12px,2.4vw,30px)}header nav a{white-space:nowrap}.card a:focus-visible,button:focus-visible{outline:2px solid var(--accent)}[hidden]{display:none!important}@media(max-width:720px){.quiz-config{grid-template-columns:1fr}.answer-row{grid-template-columns:1fr}.flash-content h2{font-size:26px}header nav{overflow-x:auto}.flash-actions{flex-wrap:wrap}}
+
+
+/* Phone and small-tablet navigation */
+.mobile-menu-toggle,.mobile-current,.mobile-menu-scrim{display:none}
+@media(max-width:820px){
+  header{height:64px;min-height:64px;padding:0 16px;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;justify-content:flex-start}
+  .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;background:transparent;border:1px solid #6b9999;color:white;border-radius:10px}
+  .menu-bars{width:20px;height:14px;position:relative;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  .menu-bars::after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:2px solid currentColor;transform:translateY(-50%)}
+  .mobile-current{display:block;flex:1;min-width:0;font-size:16px;font-weight:700;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header .theme{order:0;margin-left:auto;width:44px;height:44px;flex:0 0 44px}
+  header nav{display:none;position:fixed;top:64px;bottom:0;left:0;width:min(310px, calc(100vw - 36px));padding:14px 14px 26px;background:var(--nav);box-shadow:8px 0 28px #0005;overflow-y:auto;overflow-x:hidden;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;z-index:12;white-space:normal}
+  header.menu-open nav{display:flex}
+  header nav a{display:block;font-size:15px;padding:13px 14px;border:0;border-left:3px solid transparent;border-radius:6px;white-space:normal}
+  header nav a.active{background:#ffffff14;border-left-color:#79ddc0;color:white}
+  .mobile-menu-scrim{position:fixed;inset:64px 0 0;background:#0008;border:0;z-index:11;width:100%;padding:0}
+  header.menu-open .mobile-menu-scrim{display:block}
+  .layout{display:block}aside{display:none}
+  main{padding:18px 15px 40px}
+  .hero{padding:25px 20px}
+  .hero h1{font-size:clamp(29px,7.1vw,42px);line-height:1.1}
+  .hero p{font-size:16px;line-height:1.6}
+  .hero .eyebrow{font-size:11px;letter-spacing:.12em}
+  .hero-credit{font-size:14px!important;overflow-wrap:anywhere}
+  .hero-actions{gap:10px}
+  .hero-actions .button{min-height:44px}
+  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:12px 9px;min-width:0}
+  .stat span{font-size:12px;line-height:1.4;display:block;margin-top:6px}
+  .section-head{flex-wrap:wrap}
+}
+@media(max-width:400px){
+  .hero-actions .button{width:100%;font-size:14px;text-align:center;padding:11px 10px}
+  .hero-credit a{display:inline-block}
+  .archive-notice{padding:13px 14px}
+}
+
+/* A discreet, expandable privacy notice; no modal or overlay. */
+footer{flex-wrap:wrap;align-items:flex-start}
+.privacy-disclosure{flex-basis:100%;max-width:100%;color:var(--muted)}
+.privacy-disclosure summary{cursor:pointer;color:var(--accent);width:fit-content;text-decoration:underline;text-underline-offset:3px}
+.privacy-disclosure p{max-width:900px;margin:8px 0}
+.privacy-disclosure .button{font-size:12px;padding:6px 12px;min-height:36px;margin-top:4px}
+</style></head>
+<body>
+<header><button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span class="menu-bars" aria-hidden="true"></span></button><span id="mobile-current" class="mobile-current">Overview</span><nav id="main-nav" aria-label="Main navigation"><a href="#home" data-nav="home">Overview</a><a href="#learn" data-nav="learn">Materials</a><a href="#practice" data-nav="practice">Practice</a><a href="#toolkit" data-nav="toolkit">Study toolkit</a><a href="#plan" data-nav="plan">Study plan</a><a href="#resources" data-nav="resources">Resources</a></nav><button id="mobile-menu-scrim" class="mobile-menu-scrim" type="button" aria-label="Close navigation menu" tabindex="-1"></button><button id="theme" class="theme" aria-label="Toggle colour theme" title="Toggle colour theme">☾</button></header>
+<div class="layout"><aside id="sidebar"><span class="eyebrow">STAGE 2</span><p class="side-title">Introduction to<br>Bioinformatics</p><div id="side-progress"></div><div id="day-nav"></div><div class="side-bottom"><strong>Created by Waleed Turki Alotaibi</strong><p><a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a></p><small>Independent student initiative<br>Previous cohort: January 2026</small></div></aside><main id="main" tabindex="-1" aria-live="polite"></main></div>
+<footer><span>Created by Waleed Turki Alotaibi · <a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a></span><span>Independent study resource · Not an official KAUST Academy website</span><details class="privacy-disclosure"><summary>Privacy</summary><div><p>This independent study guide uses Umami Cloud for website analytics: page and section visits, approximate location, device and browser information, visit duration, resource-link clicks, and quiz starts and completions. Umami processes technical information, including IP addresses, to create session statistics; it does not use analytics cookies. The provider may retain operational logs. See <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">Umami’s privacy policy</a>.</p><p>Quiz answers, scores, personal study notes, and saved progress are not sent to analytics. Study progress and notes are stored locally in your browser. External learning resources have their own privacy policies. Questions? Contact <a href="https://x.com/w_1ale" target="_blank" rel="noopener noreferrer">@w_1ale</a>.</p><button type="button" class="button secondary" id="privacy-toggle">Disable analytics on this browser</button><p id="privacy-status" role="status"></p></div></details></footer>
+<noscript>Please enable JavaScript to use the lessons and practice questions.</noscript>
+
+<script>
+const GUIDE = {
+ days: [
+ {title:"Introduction to Bioinformatics & Biological Resources", source:"day1.html", slides:"Slides/Day_1_draft_1.pdf", pages:71,
+ morning:["Biopython Fundamentals","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%201/IntroBioinf_Day1_Morning.ipynb"],
+ afternoon:["Programmatic Access to Biomedical Resources","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%201/IntroBioinf_Day1_Afternoon.ipynb"],
+ extra:[["Python Cheat Sheet","Slides/Python_Cheat_Sheet.pdf"]],
+ videos:[
+ ["Biopython: full beginner tutorial","Lana Dominkovic","ocA2IMe7dpA","FASTA, FASTQ, GC content, transcription, translation and Entrez"],
+ ["NCBI database search","Howcast","NLRutNVhRMo","Database navigation and Entrez (older interface)"],
+ ["Biopython: Entrez database retrieval","Lana Dominkovic","ocA2IMe7dpA","NCBI Entrez chapter from the full course",892]
+ ]},
+ {title:"Sequence Alignment & Phylogenetics",source:"day2.html",slides:"Slides/Day_2_draft_corrected.pdf",pages:72,
+ morning:["Practical Sequence Alignment with BLAST, Clustal Omega and Python","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%202/IntroBioinf_day2_Morning.ipynb"],
+ afternoon:["Phylogenetic Tree Construction","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%202/IntroBioinf_Day2_Afternoon.ipynb"],
+ extra:[],videos:[
+ ["NCBI BLAST walkthrough","Dr. Sajjad Asaf","hYpMf6iox2o","Running nucleotide and protein searches and interpreting hits"],
+ ["Multiple sequence alignment with Clustal Omega","Bioinfo lab","Ez4aLDDh-pc","Step-by-step multiple alignment"],
+ ["Understanding and building phylogenetic trees","Bioinformatics With BB","zNep05vznQ8","Tree construction, nodes, taxa and clades"]
+ ]},
+ {title:"Genomics, Metagenomics & Transcriptomics",source:"day3.html",slides:"Slides/Day_3_draft_1.pdf",pages:85,
+ morning:["Hands-on with Genomic Databases and Metagenomics","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%203/IntroBioinf_Day3_Morning.ipynb"],
+ afternoon:["Transcriptomics Data Analysis Using Python","https://colab.research.google.com/drive/1xsQSHnAamsm9fjEkGESNxjbloZ5Npl87?usp=sharing","Google sign-in may be required; notebook access was not independently confirmed."],
+ extra:[],videos:[
+ ["Illumina sequencing explained","INTEGRA Biosciences","WNM6A9h6GJI","NGS workflow and sequencing-by-synthesis"],
+ ["Introduction to Metagenomics","Illumina","K_xxZDmuim8","Targeted and shotgun sequencing workflows"],
+ ["A gentle introduction to RNA-seq","StatQuest with Josh Starmer","tlf6wYJrwKY","RNA-seq data generation and analysis"]
+ ]},
+ {title:"Proteomics & Structural Bioinformatics",source:"day4.html",slides:"Slides/Day_4_draft_1.pdf",pages:80,
+ morning:["Introduction to Proteomics","https://colab.research.google.com/github/KAUST-Academy/KAUST_Academy_2026_Introduction_To_BI/blob/main/Labs/Day%204/IntroBioinf_Day4_Morning.ipynb"],
+ afternoon:null,extra:[],videos:[
+ ["MS-based proteomics: core concepts","Lars Juhl Jensen","wx4F6kGy1Fs","Mass spectrometry, identification and quantification"],
+ ["Discovering biological information from MS proteomics","EMBL-EBI","2BDYcoVB45U","Protein and PTM identification"],
+ ["AlphaFold protein structure prediction","Dr. H Ismail","pSv4c0FLTdI","ColabFold, UniProt and structural visualisation"],
+ ["RCSB PDB advanced search","RCSB Protein Data Bank","Hd-aI3CK7b0","Finding and exploring 3D structures"]
+ ]}
+ ],
+ sources:[
+ ["KAUST Academy · 2026 Stage 2","Official timetable, lecture slides and labs","https://kaust-academy.github.io/2026_Introduction_To_BI/"],
+ ["Biopython Tutorial & Cookbook","Sequence handling, alignments, Entrez, BLAST and phylogenetics","https://biopython.org/docs/latest/Tutorial/index.html"],
+ ["NCBI BLAST","Sequence similarity searches","https://blast.ncbi.nlm.nih.gov/Blast.cgi"],
+ ["EMBL-EBI Training","Functional genomics and RNA-seq","https://www.ebi.ac.uk/training/online/courses/functional-genomics-ii-common-technologies-and-data-analysis-methods/"],
+ ["UniProt","Protein sequences and functional annotation","https://www.uniprot.org/"],
+ ["RCSB PDB","Macromolecular structures","https://www.rcsb.org/"],
+ ["Ensembl","Genome browser and annotated genomic data","https://www.ensembl.org/"],
+ ["Google Colab","Browser-based Python notebooks","https://colab.research.google.com/"]
+ ]
+};
+const QUESTIONS = [
+// day (0–3), question, options, correct option index, rationale
+[0,"Which format contains per-base quality scores?",["FASTA","FASTQ","VCF","Newick"],1,"FASTQ includes a quality string for each sequence record."],
+[0,"What is the reverse complement of 5′-AGTC-3′?",["TCAG","GACT","CTGA","AGTC"],1,"Complement gives TCAG; reverse it to GACT."],
+[0,"What is the GC percentage of ATGCCGTA?",["25%","37.5%","50%","75%"],2,"Four of eight bases are G or C."],
+[0,"Which Biopython component reads FASTA records?",["Bio.SeqIO","Bio.Phylo","Bio.Align","Bio.Entrez only"],0,"SeqIO parses sequence file formats."],
+[0,"Which database is primarily focused on protein sequence and function?",["GEO","UniProt","PubMed","SRA"],1,"UniProt specializes in protein sequences and annotations."],
+[0,"Why report an accession including its version suffix?",["To increase GC content","To specify the exact sequence version","To improve internet speed","To change species"],1,"Record versions support reproducibility."],
+[0,"What does transcription of DNA coding strand ATGC produce?",["AUGC","UACG","GCAT","ATGC"],0,"Coding-strand RNA replaces T with U (assuming this orientation)."],
+[0,"What does ATG typically encode in the standard genetic code?",["Glycine","Stop","Methionine","Alanine"],2,"ATG corresponds to AUG, which encodes methionine."],
+[1,"Which method is suitable for finding a conserved region inside two long sequences?",["Global alignment only","Local alignment","PCA","GC counting"],1,"Local alignment selects a strong matching region."],
+[1,"Which BLAST program compares a protein query with a protein database?",["BLASTn","BLASTx","BLASTp","tBLASTn"],2,"BLASTp searches proteins with a protein query."],
+[1,"Which E-value generally provides the strongest evidence of non-random similarity, all else comparable?",["0.5","0.01","1e-30","10"],2,"Smaller E-values indicate fewer expected chance hits."],
+[1,"A 100-residue query has 30 residues aligned, 27 matching. What are query coverage and identity?",["90%, 30%","30%, 90%","27%, 100%","100%, 27%"],1,"30/100 = 30% coverage; 27/30 = 90% identity."],
+[1,"What is the classic algorithm for global pairwise alignment?",["Smith–Waterman","Needleman–Wunsch","k-means","BLASTx"],1,"Needleman–Wunsch optimizes a full-length alignment."],
+[1,"What is a clade?",["A group of unrelated organisms","An ancestor and all descendants","A single DNA base","Any pair of tips"],1,"A clade is a monophyletic group."],
+[1,"What does bootstrap support describe?",["Absolute age","How consistently a clade is recovered in resampled datasets","Sequence length","Protein mass"],1,"Bootstrap replicates evaluate stability of inferred groupings."],
+[1,"What is the main use of BLOSUM62?",["Count RNA reads","Score protein substitutions","Estimate genome size","Draw chromosome maps"],1,"BLOSUM62 supplies amino-acid substitution scores."],
+[2,"What does reference mapping do?",["Align reads to a reference genome","Translate every RNA","Identify proteins by mass","Create a tree only"],0,"Read mapping locates reads on a known reference."],
+[2,"A 2 Mb genome is sequenced with 20 Mb of bases. Approximate mean depth?",["0.1×","2×","10×","40×"],2,"20 Mb ÷ 2 Mb = 10×."],
+[2,"Which file format stores reference and alternative alleles at variant sites?",["FASTA","VCF","Newick","PDB"],1,"VCF is the Variant Call Format."],
+[2,"Which approach samples DNA more broadly across a microbial community?",["16S marker sequencing only","Shotgun metagenomics","Protein crystallography","Western blot"],1,"Shotgun metagenomics samples community DNA broadly."],
+[2,"A log2 fold change of -1 corresponds to which ratio?",["2","-2","0.5","0"],2,"2 raised to -1 equals 0.5."],
+[2,"Why normalize RNA-seq counts?",["To remove all biological variation","To account for technical differences such as library size","To guarantee every gene is significant","To turn RNA into protein"],1,"Normalization addresses technical factors; it doesn't guarantee significance."],
+[2,"Why adjust p-values when testing thousands of genes?",["To control false discoveries across many tests","To change DNA sequence","To increase sample size","To calculate protein length"],0,"Multiple hypothesis testing increases false positives."],
+[2,"What does PCA primarily identify?",["Directions of maximal variance","Protein active sites only","Exact ancestral states","All causal genes"],0,"Principal components summarize variation."],
+[3,"Which structure level refers to an amino-acid sequence?",["Primary","Secondary","Tertiary","Quaternary"],0,"Primary structure is the residue sequence."],
+[3,"Which resource archives experimentally determined biomolecular structures?",["GEO","PDB","SRA","PubMed"],1,"The Protein Data Bank archives 3D structures."],
+[3,"What does mass spectrometry directly measure?",["Gene counts","Mass-to-charge ratio","Phylogenetic distance","DNA base quality"],1,"MS measures ions according to mass-to-charge ratio."],
+[3,"A peptide shared between two proteins is observed. What can we infer?",["Both proteins certainly exist","Only one specific protein is proven","Protein assignment can be ambiguous","The sample contains no proteins"],2,"Shared peptides do not uniquely distinguish proteins."],
+[3,"High confidence in a predicted protein structure means:",["It is experimentally verified","The model estimates high confidence for that prediction","It proves the reaction mechanism","It cannot have errors"],1,"Prediction confidence and experimental validation are distinct."],
+[3,"What does RMSD quantify in a structural comparison?",["Coordinate deviation of matched atoms","Number of sequencing reads","RNA fold change","Peptide count only"],0,"RMSD measures distances after a defined structural alignment."],
+[3,"Which is an example of secondary structure?",["Amino acid order","Alpha helix","Assembly of two chains","Genome annotation"],1,"Alpha helices are recurring local backbone structures."],
+[3,"Reviewed UniProtKB entries generally have:",["No sequence","Expert curation","Only nucleotide sequences","No annotation"],1,"Reviewed UniProtKB/Swiss-Prot entries are manually curated."]
+];
+// Additional original questions, including practical interpretation.
+QUESTIONS.push(
+// Day 1
+[0,"Which process copies genetic information from DNA into RNA?",["Replication","Transcription","Translation","Splicing"],1,"Transcription synthesizes RNA from a DNA template."],
+[0,"Which process reads mRNA codons to produce a polypeptide?",["Translation","Replication","Transcription","DNA repair"],0,"Ribosomes translate mRNA codons into an amino-acid sequence."],
+[0,"Which base is normally present in RNA instead of thymine?",["Adenine","Cytosine","Uracil","Guanine"],2,"RNA generally uses uracil rather than thymine."],
+[0,"Which components make up a nucleotide?",["Amino acid, lipid and sugar","Nitrogenous base, sugar and phosphate","Three amino acids","Protein and lipid"],1,"A nucleotide contains a base, pentose sugar and phosphate group."],
+[0,"What is the complement of 5′-ACGT-3′, written antiparallel (3′ to 5′)?",["TGCA","ACGT","UGCA","GTAC"],0,"Complementary DNA pairs A with T and C with G."],
+[0,"What is printed by len('ATGCCC')?",["3","5","6","9"],2,"The string has six characters."],
+[0,"What is the output of 'ATGCC'[1:4]?",["ATG","TGC","TGCC","GCC"],1,"Python uses zero-based indexing and excludes the stop index."],
+[0,"What is printed by 'AAGGCT'.count('G')?",["1","2","3","4"],1,"There are two G characters."],
+[0,"In FASTA format, what character normally begins a record header?",["#","@","+",
+">"],3,"A FASTA header begins with a greater-than sign."],
+[0,"Which record is appropriate for a nucleotide sequence with feature annotations?",["GenBank","Newick","PDB coordinates only","CSV without fields"],0,"GenBank records can include sequence features and annotations."],
+[0,"Which resource specializes in biomedical literature?",["PubMed","BLASTp","Clustal Omega","FastQC"],0,"PubMed indexes biomedical and life-science literature."],
+[0,"Which database can help investigate biological pathways?",["KEGG","FASTQ","Newick","BWA"],0,"KEGG organizes biological pathways and molecular systems."],
+[0,"What does Bio.Seq.Seq('ATG').transcribe() return?",["TAC","AUG","UAC","Met"],1,"The coding-strand sequence is converted to RNA by replacing T with U."],
+[0,"In the standard genetic code, which codon is a stop codon?",["ATG","GCC","TAA","TGG"],2,"TAA is one of the three standard DNA stop codons."],
+[0,"What is a synonymous coding substitution?",["A change that always deletes the protein","A change that alters a codon without changing its encoded amino acid","An insertion of an entire chromosome","A change that cannot occur in DNA"],1,"Degeneracy of the genetic code allows multiple codons to encode the same amino acid."],
+[0,"What is an intron in a typical eukaryotic pre-mRNA?",["A segment removed during RNA splicing","A free amino acid","A mature ribosome","A protein domain"],0,"Introns are generally excised during pre-mRNA splicing."],
+[0,"Why should automated API requests respect database rate limits?",["To increase sequence length","To avoid overloading shared services and comply with usage policies","To turn RNA into DNA","To make all results significant"],1,"Rate limits protect service availability and responsible use."],
+// Day 2
+[1,"Which classic algorithm performs optimal local pairwise alignment?",["Needleman–Wunsch","Smith–Waterman","k-means","PCA"],1,"Smith–Waterman finds a highest-scoring local alignment."],
+[1,"A pairwise alignment has eight matches and two mismatches, with no gaps. What is percent identity?",["20%","75%","80%","100%"],2,"Eight matches out of ten aligned positions equals 80%."],
+[1,"What does a gap in an alignment commonly represent?",["A putative insertion or deletion relative to another sequence","An experimentally confirmed mutation mechanism","A high-quality base","A protein atom"],0,"Gaps allow sequences of different lengths to be compared and may reflect indels."],
+[1,"For 4 matches (+2 each), 1 mismatch (-1), and 1 gap (-3), what is the total score?",["4","5","8","10"],0,"4×2 −1 −3 equals 4."],
+[1,"Which BLAST program searches a nucleotide database using a nucleotide query?",["BLASTp","BLASTn","BLASTx","tBLASTn"],1,"BLASTn compares nucleotide sequence against nucleotide sequence."],
+[1,"Which BLAST program translates a nucleotide query and compares it with proteins?",["BLASTn","BLASTp","BLASTx","tBLASTn"],2,"BLASTx translates the nucleotide query in reading frames for a protein database search."],
+[1,"What does a larger bit score generally indicate?",["A weaker match","A stronger alignment score","A larger genome only","A lower sequencing cost"],1,"Bit score is a standardized measure of alignment score; higher is stronger."],
+[1,"Which property is NOT sufficient alone to infer protein function from a BLAST hit?",["Very high identity in a tiny aligned fragment","Similarity in the catalytic domain plus other evidence","Conserved motifs and relevant annotation","Independent experimental confirmation"],0,"A tiny matching fragment provides limited evidence even at high identity."],
+[1,"What is the primary input to sequence-based phylogenetic inference after sequence collection?",["A multiple sequence alignment","A single mass spectrum","A p-value from one gene","A list of file names"],0,"An MSA specifies comparable sequence positions for tree inference."],
+[1,"What do sister taxa share?",["An immediate common ancestor relative to the tree","Identical genomic sequences in all cases","A guaranteed identical phenotype","A required shared species name"],0,"Sister lineages split from their most recent shared internal node."],
+[1,"In Newick notation ((A,B),C); which taxa are sisters?",["A and C","B and C","A and B","All three equally"],2,"A and B share an internal node before joining C."],
+[1,"What is the principal purpose of an outgroup in phylogenetics?",["Increase protein mass","Root the ingroup tree using a related external lineage","Remove all substitutions","Replace sequence alignment"],1,"An outgroup helps establish the root and direction of branching."],
+[1,"Does rotating branches around an internal node change tree topology?",["Yes, always","No, if the connections remain unchanged","Only for DNA trees","Only if leaves are renamed"],1,"Rotating a node changes layout, not the underlying relationships."],
+[1,"Which file format is commonly used for representing trees as text?",["FASTQ","VCF","Newick","SAM"],2,"Newick uses parentheses to encode tree structure."],
+[1,"Which method is a distance-based phylogenetic algorithm?",["Neighbor joining","RNA-seq normalization","BLASTx translation","GC percentage"],0,"Neighbor joining builds a tree using pairwise evolutionary distances."],
+[1,"What can conserved MSA columns suggest?",["Potential functional or structural constraints","That all sequences have the same accession","That all mutations are beneficial","That the alignment is necessarily error-free"],0,"Conservation is consistent with constraints, though it requires further evidence."],
+[1,"What is the effect of increasing gap-opening penalties, all else equal?",["Gaps become more costly to introduce","Gaps become free","All mismatches disappear","The database size becomes zero"],0,"A larger penalty makes initiating a gap less favorable."],
+// Day 3
+[2,"Which comparison distinguishes genomics and transcriptomics?",["Genomics focuses on genetic material; transcriptomics focuses on RNA transcripts","Both exclusively measure proteins","Transcriptomics only counts DNA mutations","Genomics requires no sequencing"],0,"Genomics and transcriptomics address distinct molecular data layers."],
+[2,"What is a sequencing read?",["A measured sequence fragment","A taxonomic rank","An entire protein complex","A statistical confidence interval"],0,"Sequencing instruments generate reads representing sequence fragments."],
+[2,"What does a Phred quality score of Q30 correspond to approximately?",["1 error in 10 bases","1 error in 100 bases","1 error in 1,000 bases","1 error in 1,000,000 bases"],2,"Q = −10 log10(error probability); Q30 implies a 0.001 error probability."],
+[2,"Which format commonly stores read alignments in human-readable text?",["SAM","FASTA only","Newick","PDB"],0,"SAM records aligned reads and associated fields."],
+[2,"Which format is a binary representation of SAM alignment data?",["BAM","CSV","FASTQ","GFF"],0,"BAM encodes alignment records in compressed binary form."],
+[2,"What is a contig?",["An assembled continuous sequence","A protein interaction score","A barcode for an amino acid","A type of quality score"],0,"A contig is a contiguous sequence reconstructed from overlapping reads or other evidence."],
+[2,"Which common variant changes one nucleotide?",["Single nucleotide variant (SNV)","Large inversion only","Whole chromosome duplication","Translocation only"],0,"An SNV is a single-nucleotide difference."],
+[2,"What is the goal of taxonomic classification in metagenomics?",["Identify organisms or taxonomic groups represented in a sample","Measure protein molecular weight","Calculate one individual's age","Translate all reads to a single peptide"],0,"Taxonomic profiling estimates community membership."],
+[2,"Which measure describes diversity within a single microbial sample?",["Alpha diversity","Beta diversity","Bit score","RMSD"],0,"Alpha diversity measures within-sample diversity."],
+[2,"What does beta diversity describe?",["Differences in composition between samples","Number of nucleotides in a codon","Protein molecular weight","RNA read quality"],0,"Beta diversity compares communities across samples."],
+[2,"A count matrix has 1000 genes and 8 samples. What is its shape when genes are rows?",["8 × 1000","1000 × 8","1000 × 1000","8 × 8"],1,"The first dimension is the number of genes; the second is samples."],
+[2,"A gene has 50 reads in a sample with 500,000 mapped reads. What is its CPM?",["10","50","100","1000"],2,"50/500000 × 1,000,000 = 100 CPM."],
+[2,"A treated group has mean expression 80 and a control group has mean expression 20. What is log2(treated/control)?",["1","2","4","-2"],1,"80/20 = 4, and log2(4) = 2."],
+[2,"What does a volcano plot typically show?",["Log fold change versus negative log p-value (often adjusted p-value)","Protein length versus mass only","Read sequence versus base quality only","Tree branch length versus time only"],0,"Volcano plots combine effect size and statistical evidence."],
+[2,"Why are biological replicates important?",["They provide information about biological variation","They eliminate all measurement error","They make all p-values identical","They replace normalization"],0,"Replicates support estimation of biological variability and statistical inference."],
+[2,"A sample clusters by sequencing batch rather than disease status in PCA. What should you investigate?",["A possible batch effect","Protein folding only","The GC calculation of one codon","A guaranteed disease biomarker"],0,"Technical batches may contribute to observed variation."],
+[2,"What is returned by df.shape for a pandas DataFrame with 12 rows and 5 columns?",["(5, 12)","(12, 5)","60","[12]"],1,"DataFrame.shape returns (number of rows, number of columns)."],
+// Day 4
+[3,"Why can a cell's proteome change over time?",["Protein expression and modifications respond to conditions","Every protein always has a fixed concentration","The genetic code changes every hour","Proteins cannot be degraded"],0,"Expression, turnover and modifications cause proteomes to vary with conditions."],
+[3,"Which field focuses on differences in protein abundance between conditions?",["Expression proteomics","Phylogenetics","Metagenomics","Genome assembly"],0,"Expression proteomics measures and compares protein abundance."],
+[3,"What is a post-translational modification?",["A chemical change to a protein after translation","The insertion of an intron into DNA","A change in FASTA header only","Sequencing depth correction"],0,"PTMs modify proteins after their synthesis; examples include phosphorylation."],
+[3,"Which is an example of a post-translational modification?",["Phosphorylation","DNA replication","RNA transcription","Chromosome segregation"],0,"Phosphorylation adds a phosphate group to a protein residue."],
+[3,"What does trypsin typically cleave after in a protein (with sequence-context exceptions)?",["Lysine and arginine","Glycine and alanine","Aspartate and glutamate only","Tryptophan only"],0,"Trypsin usually cleaves on the C-terminal side of lysine and arginine."],
+[3,"Which technique separates molecules before mass spectrometry using a liquid mobile phase?",["Liquid chromatography","PCR","BLAST","PCA"],0,"Liquid chromatography separates peptides or proteins before MS analysis."],
+[3,"What is a peptide-spectrum match (PSM)?",["An assignment of a mass spectrum to a peptide sequence","A comparison of two genomes","An inferred clade","An RNA replicate"],0,"A PSM links a tandem mass spectrum to a candidate peptide."],
+[3,"Why use decoy sequences in database-search proteomics?",["To estimate the frequency of false identifications","To increase DNA sequencing depth","To predict protein folding directly","To remove all peptides"],0,"Target-decoy strategies help estimate false discovery rates."],
+[3,"Which interaction can co-immunoprecipitation help investigate?",["Proteins associated in a complex","DNA sequencing base quality","RNA read depth","A phylogenetic root"],0,"Co-IP uses an antibody to isolate a protein and associated molecules."],
+[3,"Which resource organizes known or predicted protein associations?",["STRING","FASTQ","GenBank header only","Clustal Omega"],0,"STRING provides protein association networks from multiple evidence types."],
+[3,"Which approach predicts potential binding poses between a protein and ligand?",["Molecular docking","RNA-seq CPM normalization","Genome assembly","Read sorting by quality only"],0,"Docking predicts candidate binding geometries and evaluates scores."],
+[3,"What does quaternary protein structure refer to?",["Arrangement of multiple polypeptide subunits","A single amino acid","A nucleotide sequence","The sequence of a single chain only"],0,"Quaternary structure describes how chains are assembled."],
+[3,"Which method can experimentally determine macromolecular structures?",["X-ray crystallography","BLASTp","RNA-seq normalization","Clustal Omega alone"],0,"X-ray crystallography provides experimental structural information from diffraction."],
+[3,"In the AlphaFold pLDDT scale, higher scores indicate:",["Higher estimated local structural confidence","A guaranteed binding affinity","A higher experimental melting point","A measured mass-spectrum intensity"],0,"pLDDT is a predicted per-residue confidence measure, not an experimental measurement."],
+[3,"Why are disulfide bonds relevant to protein structure?",["They covalently link cysteine residues and can stabilize folding","They link every nucleotide to a ribosome","They replace peptide bonds","They measure RNA quality"],0,"Disulfide bonds between cysteines can stabilize protein conformations."],
+[3,"Which data would be essential to calculate structural RMSD?",["Corresponding atomic coordinates from both structures","Only the protein names","Only the RNA expression values","Only the accession prefix"],0,"RMSD compares positions of corresponding atoms under a defined alignment."],
+[3,"Which is the most appropriate conclusion from an unvalidated predicted protein-ligand pose?",["It is a hypothesis for subsequent experimental testing","It proves clinical efficacy","It establishes toxicity in humans","It confirms treatment effectiveness"],0,"Computational poses can guide experiments but do not prove biological or clinical effects."]
+);
+
+</script>
+<script>
+// New original practice questions. Level: Beginner, Intermediate or Advanced.
+const EXTRA = [
+[0,"What is a gene?",["A region of DNA that contributes to a functional product","An entire organelle","A single amino acid","A protein's three-dimensional shape"],0,"Genes encode functional products, including RNAs and proteins.","Beginner"],
+[0,"Which of these is a purine base?",["Cytosine","Thymine","Adenine","Uracil"],2,"Adenine and guanine are purines.","Beginner"],
+[0,"Which sugar is found in DNA?",["Ribose","Deoxyribose","Glucose","Fructose"],1,"DNA contains deoxyribose, while RNA contains ribose.","Beginner"],
+[0,"What links adjacent nucleotides along a DNA strand?",["Peptide bonds","Ionic bonds only","Disulfide bonds","Phosphodiester bonds"],3,"Phosphodiester bonds connect adjacent sugars through phosphate groups.","Beginner"],
+[0,"Which tool is most directly concerned with biological sequence retrieval from NCBI?",["Entrez","matplotlib","AlphaFold","tar"],0,"Entrez integrates search and retrieval across NCBI databases.","Beginner"],
+[0,"What is a sequence accession?",["A protein concentration","A stable database identifier","A random alignment score","A sample's read depth"],1,"An accession identifies a database record; a version may specify its sequence revision.","Beginner"],
+[0,"Which statement best describes a reference genome?",["Every individual's exact DNA","Only transcribed RNA","A representative genome assembly used as a coordinate reference","A complete list of proteins"],2,"A reference provides a shared framework, not every person's sequence.","Beginner"],
+[0,"What is a codon?",["A triplet of nucleotides interpreted in translation","A single chromosome","A quality score","An entire peptide"],0,"The ribosome reads mRNA in nucleotide triplets.","Beginner"],
+[0,"What does 'ATGC'.lower() return in Python?",["ATGC","atgc","Atgc","4"],1,"lower() returns a lowercase copy of the string.","Intermediate"],
+[0,"What does 'GATTACA'[-2:] evaluate to?",["GA","TA","CA","AC"],2,"Negative slicing starts two characters from the end.","Intermediate"],
+[0,"What is the value of sum([2, 4, 6]) / 3?",["6","12","3","4.0"],3,"The mean is 12 divided by 3; Python / returns a float.","Intermediate"],
+[0,"Which expression counts adenines in a Python string named seq?",["seq.count('A')","seq.find('A')","len('A')","seq.index('A')"],0,"count returns the number of non-overlapping occurrences.","Intermediate"],
+[0,"What will list(range(1, 5)) return?",["[1, 2, 3, 4, 5]","[0, 1, 2, 3, 4]","[1, 2, 3, 4]","[5]"],2,"range stops before the end value.","Intermediate"],
+[0,"What does a FASTA record usually have after its header?",["A mandatory quality line","One or more sequence lines","A mandatory VCF genotype","A Newick tree"],1,"FASTA contains sequence data following its > header.","Intermediate"],
+[0,"A 15-nucleotide coding segment begins in frame and has no stop codons. How many amino acids are encoded?",["3","15","45","5"],3,"Three bases per codon give five amino acids.","Intermediate"],
+[0,"What is the GC percentage of GGGCAATTAA?",["40%","60%","30%","50%"],0,"There are four G/C bases among ten bases.","Intermediate"],
+[0,"How many entries are in {'A': 3, 'C': 2, 'G': 4, 'T': 1}?",["10","1","4","3"],2,"len on a dictionary returns its number of keys.","Intermediate"],
+[0,"A FASTA file has headers >a, >b, and >c and each sequence spans two lines. How many records are there?",["6","3","9","2"],1,"Each header initiates a new record regardless of sequence wrapping.","Advanced"],
+[0,"A coding DNA strand is 5′-ATGAAATGA-3′. Under the standard code, what is the translated sequence including stop notation?",["MKT","MK*","KMA","MKK"],1,"ATG encodes M, AAA encodes K, and TGA is a stop.","Advanced"],
+[0,"A FASTQ sequence has 80 nucleotides but its quality string has 79 characters. What should you conclude?",["The record is inconsistent","It is a normal FASTQ requirement","The read has 79 GC bases","The record is a protein"],0,"FASTQ requires a quality value for every sequence position.","Advanced"],
+[0,"A DNA sequence contains 45 A, 35 T, 10 G, 10 C and 20 N. If ambiguous bases are excluded, what is GC%?",["16.7%","25%","20%","10%"],2,"Among 100 unambiguous A/T/G/C bases, 20 are G or C.","Advanced"],
+[0,"A coding-region insertion adds one nucleotide. Which effect is usually expected downstream?",["Always a synonymous substitution","A frameshift unless compensated","No change to reading frame","A change only in a FASTA header"],1,"A one-base insertion changes the triplet grouping downstream.","Advanced"],
+[0,"Which approach handles a large multi-record FASTA file without loading every record into memory at once?",["Convert the parser to a list immediately","Read the whole file as one string","Duplicate each record","Iterate over SeqIO.parse records"],3,"Streaming records avoids storing the entire parsed collection.","Advanced"],
+[0,"Two database queries use identical accessions but different versions. Why might their sequences differ?",["A version can represent a sequence update","Accession versions encode GC percentage","Versions are always identical","One version must contain only RNA"],0,"Version identifiers track changes to the sequence associated with an accession.","Advanced"],
+[0,"A record contains several annotated features. What should you use to extract an annotated CDS reliably?",["Assume the first 100 bases are the CDS","Take the longest word in the header","Use the annotated feature coordinates and strand","Delete every third base"],2,"Feature annotations identify coding regions and strand orientation.","Advanced"],
+[1,"What is a sequence alignment?",["An arrangement of sequences to compare corresponding positions","A measure of RNA concentration","A list of unrelated organism names","A sequencing chemical reaction"],0,"An alignment arranges residues to reveal similarity and differences.","Beginner"],
+[1,"What is a mismatch in a pairwise alignment?",["An identical residue pair","A differing residue pair","An accession number","A tree tip"],1,"A mismatch is a column containing distinct residues.","Beginner"],
+[1,"Which alignment compares three or more sequences together?",["Local pairwise alignment only","Global pairwise alignment only","Multiple sequence alignment","A volcano plot"],2,"MSA aligns multiple sequences simultaneously.","Beginner"],
+[1,"Which tool is commonly used for multiple sequence alignment?",["Clustal Omega","FastQC","DESeq2","UniProt ID mapping"],0,"Clustal Omega produces MSAs.","Beginner"],
+[1,"What does a leaf in a phylogenetic tree typically represent?",["An alignment gap","An observed taxon or sequence","A sequencing quality value","A protein domain"],1,"Terminal nodes usually correspond to the observed entities.","Beginner"],
+[1,"What does an internal node of a rooted phylogenetic tree usually represent?",["An observed raw read","An inferred ancestral lineage","An unrelated sample","A file extension"],1,"An internal node represents an inferred common ancestor.","Beginner"],
+[1,"Which term refers to similarity due to shared ancestry?",["Coverage","Homology","Normalisation","Quantification"],1,"Homology describes common evolutionary origin, not a percentage.","Beginner"],
+[1,"What does an alignment substitution matrix assign?",["Scores for pairs of residues","DNA quality strings","Sample metadata only","Gene count values"],0,"Substitution matrices score residue matches and replacements.","Beginner"],
+[1,"Which alignment type aims to compare sequences from beginning to end?",["Local","Global","A random alignment","Taxonomic binning"],1,"Global alignment optimizes an end-to-end comparison.","Intermediate"],
+[1,"A 240-residue query has 180 residues covered by a hit. What percentage is covered?",["25%","60%","75%","90%"],2,"180 divided by 240, multiplied by 100, is 75%.","Intermediate"],
+[1,"An alignment has 18 identical positions among 24 columns, including gaps. What is identity using all columns as denominator?",["25%","75%","80%","100%"],1,"18/24 = 0.75.","Intermediate"],
+[1,"What does BLASTn primarily search?",["Nucleotide sequences against nucleotide sequences","Proteins against proteins","Structures against structures","RNA expression matrices"],0,"BLASTn compares nucleotide sequences.","Intermediate"],
+[1,"What does tBLASTn compare?",["DNA query against DNA without translation","Protein query against a translated nucleotide database","Protein query against structures","RNA abundance against DNA quality"],1,"tBLASTn translates database nucleotide sequences in reading frames.","Intermediate"],
+[1,"What is the purpose of a gap-extension penalty?",["Penalise adding residues to an existing gap","Reward unrelated hits","Calculate RNA expression","Force all branches to equal length"],0,"The extension cost applies as an existing gap grows.","Intermediate"],
+[1,"In the same BLAST search, hit A has E=1e-50 and hit B has E=0.1. Which is more statistically significant?",["B","A","Neither can be compared","They are equal"],1,"Smaller E-values indicate fewer chance hits of comparable score.","Intermediate"],
+[1,"In Newick (A,(B,C));, which pair is grouped together?",["A and B","A and C","B and C","All are equally close by topology"],2,"B and C share the immediate parent node.","Intermediate"],
+[1,"What can a branch length indicate in a tree scaled in substitutions per site?",["Sequence evolutionary change","Number of samples only","Protein concentration","Number of files"],0,"Such branch lengths estimate evolutionary change.","Intermediate"],
+[1,"A 20-residue perfect match covers 2% of a query. What is a prudent interpretation?",["It proves full-length equivalence","It is a short local match; examine wider coverage","It proves identical functions","It means the query is 20 residues long"],1,"High local identity does not establish full-length similarity.","Advanced"],
+[1,"For a scoring scheme match +3, mismatch -2, gap -4 per position, what is the score for 5 matches, 2 mismatches and 1 gap?",["7","11","15","-7"],0,"5×3 − 2×2 − 4 = 7.","Advanced"],
+[1,"Under an affine gap model with open cost 5 and each additional residue costing 1, what is the cost of a four-residue gap?",["4","5","8","9"],2,"Opening plus three extensions: 5+3=8.","Advanced"],
+[1,"Why might an alignment of two short low-complexity sequences produce a misleading biological conclusion?",["Repeats can match by chance","Low complexity guarantees homology","Short sequences cannot align","Gaps eliminate all randomness"],0,"Repetitive composition can inflate apparent similarity.","Advanced"],
+[1,"Two trees have the same topology but different branch lengths. What is shared?",["All evolutionary distances","The inferred branching relationships","Identical bootstrap values","Identical input sequences necessarily"],1,"Topology is the branching order; branch lengths may differ.","Advanced"],
+[1,"A clade has 95% bootstrap support. Which interpretation is most defensible?",["It is recovered in 95% of bootstrap replicates under the chosen analysis","It is exactly 95 million years old","It has 95% sequence identity","It is guaranteed true with probability 0.95"],0,"Bootstrap support is a resampling-based stability measure.","Advanced"],
+[1,"An MSA includes a region where columns cannot be aligned reliably. What is appropriate before tree inference?",["Inspect alignment quality and consider justified trimming","Randomly rename sequences","Force every residue to be identical","Treat gaps as observed mutations without checking"],0,"Uncertain alignments can introduce misleading phylogenetic signal.","Advanced"],
+[1,"Can two homologous genes be paralogs?",["No, homologs are always orthologs","Yes, paralogs arise by gene duplication","Only when their sequences are identical","Only if they are in different species"],1,"Paralogy reflects duplication; orthology reflects speciation.","Advanced"],
+[2,"What is a genome?",["An organism's complete genetic material","All expressed proteins in one condition","A single sequencing read","A differential expression plot"],0,"The genome is the genetic material of an organism.","Beginner"],
+[2,"What is a transcriptome?",["All RNA transcripts in a defined sample or condition","A list of DNA quality scores","Only DNA mutations","Only ribosomal proteins"],0,"Transcriptomes describe expressed RNA populations.","Beginner"],
+[2,"What does metagenomics study?",["Genetic material from a microbial or environmental community","One isolated protein structure","A single purified antibody","Only human chromosomes"],0,"Metagenomics examines community genetic material.","Beginner"],
+[2,"What is an exon?",["A region retained in a mature spliced RNA","A sequence quality score","An entire microbial community","A sequencing instrument"],0,"Exons remain in the spliced RNA; some are untranslated.","Beginner"],
+[2,"Which file format is commonly used for genomic feature annotations?",["GTF","JPEG","ZIP only","Newick"],0,"GTF stores genomic feature coordinates and attributes.","Beginner"],
+[2,"What is a paired-end sequencing experiment?",["Sequencing both ends of a DNA fragment","Sequencing only one base twice","Comparing only two organisms","Reading a protein from both termini"],0,"Paired-end sequencing reads both ends of one fragment.","Beginner"],
+[2,"What does a sample metadata table typically describe?",["Conditions, sample identifiers and experimental factors","Only nucleotide quality characters","Only phylogenetic distances","Every possible protein fold"],0,"Metadata describes the experimental context of the samples.","Beginner"],
+[2,"What is a gene expression count matrix used for?",["Representing gene-level read counts across samples","Storing protein atomic coordinates","Recording only DNA complementarity","Storing HTML links"],0,"Count matrices represent quantified gene expression.","Beginner"],
+[2,"A 3 Mb genome has 30 Mb of sequenced bases. What is idealized average coverage?",["0.1×","3×","10×","30×"],2,"Coverage is total sequenced bases divided by genome size.","Intermediate"],
+[2,"Which metric considers both gene length and sequencing depth when comparing transcript abundance?",["TPM","RMSD","E-value","pLDDT"],0,"TPM scales length-normalized abundance to one million.","Intermediate"],
+[2,"A sample has 200 reads for a gene out of 2,000,000 mapped reads. What is its CPM?",["10","100","200","1000"],1,"200/2,000,000 × 1,000,000 = 100.","Intermediate"],
+[2,"Expression rises from 25 to 100. What is the fold change?",["0.25","2","4","75"],2,"100/25 = 4.","Intermediate"],
+[2,"Expression falls from 16 to 4. What is log2(treated/control)?",["2","-2","-4","0.25"],1,"The ratio is 1/4, and log2(1/4) = -2.","Intermediate"],
+[2,"Which analysis is most directly designed to identify genes that differ between conditions?",["Differential expression analysis","Protein docking","Sequence translation only","Reading tree topology"],0,"Differential expression compares gene abundance under an appropriate model.","Intermediate"],
+[2,"Which feature of RNA-seq mapping helps identify spliced reads?",["Alignment across exon junctions","A protein substitution matrix","A FASTA header only","A molecular docking score"],0,"Spliced alignments accommodate introns in genomic coordinates.","Intermediate"],
+[2,"What is a reference allele in a VCF?",["The allele represented in the reference at the specified position","Always the most common allele","Always a disease allele","Every alternate allele"],0,"REF describes the reference assembly sequence at the locus.","Intermediate"],
+[2,"Which pandas function commonly reads a CSV file into a DataFrame?",["pd.read_csv()","pd.plot_tree()","pd.read_protein()","pd.sequence_align()"],0,"read_csv parses comma-separated tabular data by default.","Intermediate"],
+[2,"A gene has counts 100 and 200 in two samples with 1 million and 2 million mapped reads respectively. What are the CPMs?",["100 and 200","100 and 100","200 and 100","50 and 200"],1,"Both values are 100 reads per million mapped reads.","Advanced"],
+[2,"A VCF uses one-based positions while Python strings use zero-based indexes. Which index corresponds to VCF position 12?",["12","13","11","0"],2,"Subtract one for a single-position conversion.","Advanced"],
+[2,"A Phred score is Q20. Approximately what is the base-call error probability?",["10%","1%","0.1%","20%"],1,"P(error)=10^(-Q/10)=10^-2.","Advanced"],
+[2,"Twenty million bases are mapped to a 4 Mb target, but only half the target positions have coverage. What is the genome-wide mean depth?",["2.5×","5×","10×","20×"],1,"Mean over all target positions is 20/4=5×; distribution is uneven.","Advanced"],
+[2,"A gene has adjusted p=0.2 and log2 fold change=3. At FDR threshold 0.05, what can be concluded?",["Large estimated effect but not statistically significant at that threshold","Definitely significant","No possible change","Eightfold decrease"],0,"An effect size alone is insufficient for the selected significance threshold.","Advanced"],
+[2,"Disease samples were all processed on Monday and controls on Friday. What is the main design problem?",["Batch and condition are confounded","The gene lengths are necessarily equal","There are too many taxa","The VCF has changed formats"],0,"The processing day cannot be readily separated from biological condition.","Advanced"],
+[2,"Why does relative microbial abundance not automatically reveal absolute microbial load?",["The denominator is total observed community abundance","Each percentage equals a cell count","Taxa have identical genomes","Relative abundance ignores all taxa"],0,"Relative proportions can change without equivalent changes in absolute abundance.","Advanced"],
+[2,"A count matrix has one row per gene. Which operation selects rows for the genes in a list named ids given gene IDs are the index?",["df.loc[ids]","df.columns[ids]","df.shape[ids]","df.read_csv(ids)"],0,"loc selects rows by label when the IDs are the index.","Advanced"],
+[3,"What is a peptide?",["A chain of amino acids","A DNA base","A quality string","A chromosome"],0,"A peptide consists of amino acids connected by peptide bonds.","Beginner"],
+[3,"What is a proteome?",["The protein complement of a biological system in a defined context","All genomic DNA only","All RNA reads only","A list of tree tips"],0,"Protein complements vary by condition, cell type and time.","Beginner"],
+[3,"What bond connects amino acids in a polypeptide backbone?",["Phosphodiester","Peptide","Hydrogen only","Glycosidic"],1,"Peptide bonds join amino and carboxyl groups.","Beginner"],
+[3,"Which amino acid is commonly abbreviated C?",["Cysteine","Cytosine","Alanine","Glutamic acid"],0,"C is the single-letter amino acid code for cysteine.","Beginner"],
+[3,"Which structure level describes the overall three-dimensional fold of one polypeptide?",["Primary","Secondary","Tertiary","Quaternary only"],2,"Tertiary structure describes the fold of a single chain.","Beginner"],
+[3,"What is a ligand?",["A molecule that binds to a target","A tree leaf","A database version","A sequencing read"],0,"Ligands associate with binding sites on targets.","Beginner"],
+[3,"Which technique uses electron microscopy to study macromolecular structures at cryogenic temperatures?",["Cryo-EM","RNA-seq","BLAST","PCA"],0,"Cryogenic electron microscopy supports structural determination.","Beginner"],
+[3,"What is a protein domain?",["A region with a distinct structural or functional role","A quality score field","An entire genome","An obligatory DNA intron"],0,"Domains are often identifiable structural or functional modules.","Beginner"],
+[3,"What quantity is recorded along the x-axis of a typical mass spectrum?",["Mass-to-charge ratio","Read depth","E-value","Gene count"],0,"Mass spectra display ion abundance against m/z.","Intermediate"],
+[3,"An ion has neutral mass approximately 1000 Da and charge +2. Ignoring proton mass, what is its approximate m/z?",["250","500","1000","2000"],1,"m/z is roughly mass divided by charge.","Intermediate"],
+[3,"Why is protein digestion often used in bottom-up proteomics?",["To produce peptides suitable for MS analysis","To convert amino acids into DNA","To sequence whole genomes","To increase pLDDT"],0,"Digestion produces peptides whose spectra can identify proteins.","Intermediate"],
+[3,"Which method often quantifies relative peptide or protein signal without chemical isotope labels?",["Label-free quantification","Genome assembly","Phylogenetic bootstrapping","Sanger sequencing"],0,"Label-free approaches compare measured signal across runs.","Intermediate"],
+[3,"What does an MS/MS experiment add beyond precursor ion measurement?",["Fragment-ion information","A phylogenetic root","A DNA reference assembly","An RNA splice annotation"],0,"Tandem MS fragments precursors to aid identification.","Intermediate"],
+[3,"What type of information does a UniProt entry often provide?",["Sequence, function and annotations","Only raw microscope images","Only raw gene read counts","Only tree topology"],0,"UniProt records protein sequence and biological annotations.","Intermediate"],
+[3,"What is the purpose of superimposing two protein structures?",["Compare corresponding spatial positions","Measure DNA coverage","Infer RNA read quality","Remove all secondary structures"],0,"Superposition places structures in a common coordinate frame.","Intermediate"],
+[3,"What commonly stabilizes alpha helices and beta sheets?",["Backbone hydrogen bonding","Phosphodiester bonds","RNA codons","Only ionic bonds between DNA bases"],0,"Backbone hydrogen bonds help stabilize these secondary structures.","Intermediate"],
+[3,"Which result indicates a lower alignment deviation if the same atoms and procedure are used?",["RMSD 1 Å rather than 5 Å","RMSD 5 Å rather than 1 Å","Higher E-value","A larger raw gene count"],0,"Lower RMSD means less spatial deviation under comparable conditions.","Intermediate"],
+[3,"A peptide from a protein has m/z around 500 for charge +2. Ignoring added proton masses, what is its approximate mass?",["250 Da","500 Da","1000 Da","2000 Da"],2,"Approximate mass = m/z × charge = 1000 Da.","Advanced"],
+[3,"A search reports 100 protein identifications at an estimated protein-level FDR of 1%. Roughly how many false discoveries are expected among them under that estimate?",["0 guaranteed","Approximately 1","10","100"],1,"1% of 100 is one expected false discovery, not a guarantee.","Advanced"],
+[3,"A peptide is present in several candidate proteins. Which additional evidence best distinguishes them?",["Peptides unique to individual candidate proteins","More copies of the same shared peptide only","The file extension","A larger DNA genome"],0,"Unique peptides can provide discriminating protein evidence.","Advanced"],
+[3,"A predicted structure has confident individual domains but uncertain relative domain placement. Which statement is best?",["Local confidence does not guarantee accurate inter-domain orientation","The entire structure must be experimentally verified","Both domains must be unfolded","All binding interactions are confirmed"],0,"Local and relative positional confidence address different uncertainties.","Advanced"],
+[3,"Why should two docking scores from different scoring functions not be interpreted as directly comparable binding energies?",["Scoring functions differ in calibration and assumptions","All scores use identical units and models","Docking is always experimental","Higher numerical values always prove binding"],0,"Different scoring models may not yield comparable physical energies.","Advanced"],
+[3,"A protein has expression changes but its mRNA count is stable. What is a plausible explanation?",["Translation, protein degradation or other regulation differs","RNA must always change in exact proportion","The result proves an incorrect genome","Protein concentration cannot change"],0,"Post-transcriptional regulation can decouple RNA and protein quantities.","Advanced"],
+[3,"Which evidence most directly supports the location of a phosphorylation site in an MS/MS experiment?",["Fragment ions that distinguish candidate modified positions","Only the gene name","A protein database accession alone","The peptide count without fragmentation"],0,"Site-determining fragment ions help localize a modification.","Advanced"],
+[3,"A predicted protein model is used to propose a disease mechanism. What is a reasonable next step?",["Test the hypothesis with independent functional or structural experiments","Report it as proven","Ignore model confidence","Treat the prediction as a clinical diagnosis"],0,"Predicted structure can motivate experiments, not replace validation.","Advanced"]
+];
+QUESTIONS.push(...EXTRA);
+
+</script>
+<script>
+const FOUNDATIONS=[
+ {name:'Python',link:'https://docs.python.org/3/tutorial/',desc:'Read, transform and summarise biological data.',lessons:[
+ ['Variables and types','Assign values with =. Integers and floats represent numbers; str stores text; bool is True or False.','seq = "ATGCGT"\nlength = len(seq)\nprint(length)  # 6'],
+ ['Operators and logic','/ divides, // is floor division, % gives the remainder, ** raises to a power. Use ==, !=, >, and, or, not for comparisons.','length = 6\nprint(length % 3 == 0)  # True'],
+ ['Strings and slicing','Python starts indexing at zero. A slice includes its start but excludes its stop. Strings are immutable.','seq = "ATGCGT"\nprint(seq[0:3])  # ATG\nprint(seq[::-1])  # TGCGTA'],
+ ['Lists and dictionaries','A list stores ordered values; a dictionary maps unique keys to values.','counts = {"A": 2, "G": 3}\nprint(counts["G"])  # 3'],
+ ['Conditions and loops','if/elif/else chooses a path. for iterates; while continues while a condition is true. range excludes its stop.','for base in range(0, 6, 3):\n    print(base)  # 0, then 3'],
+ ['Functions and files','def defines reusable logic; return sends a result to the caller. with open(...) handles file closing.','def gc_percent(seq):\n    return 100 * (seq.count("G") + seq.count("C")) / len(seq)\nprint(gc_percent("ATGC"))  # 50.0'],
+ ['NumPy and pandas','Arrays support numerical calculations. DataFrames represent rows and columns. loc uses labels; iloc uses positions.','import pandas as pd\ndf = pd.DataFrame({"gene": ["A", "B"], "count": [10, 25]})\nprint(df.loc[df["count"] > 15, "gene"].tolist())  # [\'B\']']
+ ]},
+ {name:'R',link:'https://cran.r-project.org/doc/manuals/r-release/R-intro.html',desc:'Work with vectors, tables and basic statistical summaries.',lessons:[
+ ['Assignment and data types','Use <- or = for assignment. R has numeric, integer, character and logical types. TRUE and FALSE are logical values.','x <- 5\nclass(x)  # "numeric"\nclass(5L) # "integer"'],
+ ['Vectors and indexing','c() constructs a vector. R indexing starts at 1. A negative index excludes positions.','x <- c(10, 20, 30)\nx[2]  # 20\nx[-1] # 20 30'],
+ ['Logical selection and missing values','Filter with logical vectors. is.na() identifies missing values; na.rm=TRUE is supported by many summary functions.','x <- c(1, NA, 5)\nmean(x, na.rm=TRUE) # 3\nx[!is.na(x)] # 1 5'],
+ ['Data structures','Matrices are two-dimensional and use a common atomic type; data frames can mix column types. Lists may contain different objects.','df <- data.frame(gene=c("A","B"), count=c(10,25))\ndf[df$count > 15, "gene"] # "B"'],
+ ['Functions and summaries','Use function() to define functions. sum, mean, median and table help summarise data.','avg <- function(x) mean(x)\navg(c(2, 4, 6)) # 4'],
+ ['Import and visualise','read.csv imports CSV data; head, str and summary inspect it. plot or boxplot can explore distributions.','df <- data.frame(group=c("A","A","B"), value=c(2,3,8))\nboxplot(value ~ group, data=df)']
+ ]},
+ {name:'Linux',link:'https://www.gnu.org/software/bash/manual/bash.html',desc:'Navigate files and work with data in the shell.',lessons:[
+ ['Navigation','pwd shows the current directory; ls lists contents; cd changes directory. .. is the parent; ~ is home.','pwd\nls -l\ncd ..'],
+ ['File operations','mkdir creates a directory; cp copies; mv moves or renames; touch creates an empty file or updates timestamps. rm removes files.','mkdir practice\ntouch practice/reads.txt\ncp practice/reads.txt practice/copy.txt'],
+ ['Read and count','cat prints contents; head and tail show the first/last ten lines by default. wc -l counts newline characters.','head -n 3 reads.txt\nwc -l reads.txt'],
+ ['Find and filter','grep matches text; find locates paths. sort orders lines; uniq removes adjacent duplicate lines; sort -u returns sorted unique lines.','grep -n "ATG" reads.txt\nfind . -name "*.fasta"\nsort reads.txt | uniq'],
+ ['Pipes and redirection','| connects output to the next command. > replaces a file; >> appends. Quotes preserve spaces.','printf "A\\nB\\nA\\n" | sort | uniq -c\necho "sample_1" > samples.txt'],
+ ['Compression and downloads','tar -cf creates an archive; tar -czf adds gzip compression; tar -xzf extracts it. curl -o and wget can save remote resources.','tar -czf results.tar.gz practice\ntar -tzf results.tar.gz\n# Use only trusted download URLs.'],
+ ['Variables and scripts','VAR=value creates a shell variable. export exposes it to child processes. $VAR expands its value; bash script.sh runs a Bash script.','name="sample"\nexport name\necho "$name"']
+ ]}
+];
+const CHALLENGES=[
+ ['Python','Beginner','Count nucleotides','Given seq = "ATGCGG", print the number of G bases.','seq = "ATGCGG"','3','print(seq.count("G"))'],
+ ['Python','Beginner','First codon','Print the first three bases of the given coding sequence.','seq = "ATGAAACCC"','ATG','print(seq[:3])'],
+ ['Python','Intermediate','Calculate GC percentage','Print the percentage of G and C bases as an integer.','seq = "ATGCGCAA"','50','print(round(100 * (seq.count("G") + seq.count("C")) / len(seq)))'],
+ ['Python','Intermediate','Reverse complement','Return the reverse complement of the DNA sequence.','seq = "ATGCC"','GGCAT','print(seq.translate(str.maketrans("ACGT", "TGCA"))[::-1])'],
+ ['Python','Intermediate','Filter gene counts','Print only the gene names with count >= 20, separated by a space.','counts = {"A": 10, "B": 22, "C": 18, "D": 40}','B D','print(*[name for name, count in counts.items() if count >= 20])'],
+ ['Python','Advanced','Translate a sequence','Use Biopython to translate this coding DNA with the standard code. Print the amino acid string including the stop symbol.','from Bio.Seq import Seq\nseq = Seq("ATGAAATGA")','MK*','print(seq.translate())'],
+ ['Python','Advanced','Compute sequence identity','Compare two equal-length ungapped sequences. Print the percent identity as an integer.','a = "ACGTACGT"\nb = "ACGTTCGA"','75','print(round(100 * sum(x == y for x, y in zip(a, b)) / len(a)))'],
+ ['Python','Advanced','Calculate mean expression','Using pandas, select the count column for group T and print its mean as an integer.','import pandas as pd\ndf = pd.DataFrame({"group": ["T", "C", "T", "C"], "count": [30, 10, 50, 20]})','40','print(int(df.loc[df["group"] == "T", "count"].mean()))'],
+ ['R','Beginner','Select a vector element','Enter the code to obtain the third value. Type the value only.','x <- c(12, 8, 31)','31','x[3]'],
+ ['R','Intermediate','Remove missing values','Calculate the mean while excluding missing values.','x <- c(2, NA, 6, 4)','4','mean(x, na.rm=TRUE)'],
+ ['R','Intermediate','Select high counts','Return values strictly greater than 20. Enter the values separated by a single space.','x <- c(10, 25, 20, 60)','25 60','x[x > 20]'],
+ ['R','Advanced','Compute log fold change','Calculate log2 of the treated mean divided by control mean. Enter the numerical result.','treated <- c(40, 56)\ncontrol <- c(10, 14)','2','log2(mean(treated) / mean(control))'],
+ ['Linux','Beginner','Count records','Count the lines beginning with > in this mock FASTA. Enter the number.','printf ">a\\nATG\\n>b\\nGCA\\n" > demo.fasta','2','grep -c "^>" demo.fasta'],
+ ['Linux','Intermediate','Unique samples','Print the sorted unique sample names. Enter them separated by spaces.','printf "B\\nA\\nB\\nC\\n" > samples.txt','A B C','sort -u samples.txt'],
+ ['Linux','Intermediate','Extract the gene column','Extract the first CSV field without the header. Enter names separated by spaces.','printf "gene,count\\nA,12\\nB,30\\n" > counts.csv','A B','tail -n +2 counts.csv | cut -d, -f1'],
+ ['Linux','Advanced','Count matching reads','Count lines containing ATG (not number of occurrences).','printf "ATGATG\\nCCC\\nTATG\\n" > reads.txt','2','grep -c "ATG" reads.txt']
+];
+const FLASH=[
+ [0,'FASTA','Text format containing identifiers and nucleotide or protein sequences.'],
+ [0,'FASTQ','Sequence records with a per-base quality string.'],
+ [0,'Accession','A database record identifier; a version can track sequence revisions.'],
+ [0,'Reverse complement','Complement the bases, then reverse the resulting sequence.'],
+ [0,'GC content','The fraction or percentage of bases that are G or C.'],
+ [0,'Transcription','Synthesis of RNA from a DNA template.'],
+ [0,'Translation','Synthesis of a polypeptide using mRNA codons.'],
+ [0,'Biopython','Python tools for biological sequence and related data analysis.'],
+ [0,'Entrez','NCBI search and retrieval system for integrated databases.'],
+ [0,'Reading frame','The partitioning of a nucleotide sequence into codon triplets.'],
+ [1,'Global alignment','An end-to-end alignment of two sequences.'],
+ [1,'Local alignment','An alignment of a high-scoring region within sequences.'],
+ [1,'E-value','Expected number of chance hits with a comparable or better score. Lower is generally stronger evidence.'],
+ [1,'Bit score','A normalized alignment score; higher is generally better.'],
+ [1,'Query coverage','Fraction of the query covered by a reported alignment or hit.'],
+ [1,'Percent identity','Fraction of alignment positions containing identical residues, using a specified denominator.'],
+ [1,'Clade','A common ancestor and all of its descendants.'],
+ [1,'Bootstrap support','Fraction of resampled data replicates recovering a particular grouping.'],
+ [1,'Ortholog','Homologous genes related through speciation.'],
+ [1,'Paralog','Homologous genes related through gene duplication.'],
+ [2,'Read depth','Number of reads or sequenced bases covering a position; averages summarize a target.'],
+ [2,'Contig','A contiguous assembled sequence.'],
+ [2,'VCF','A text format representing genetic variants and associated information.'],
+ [2,'SAM / BAM','Text and binary representations of sequencing-read alignments.'],
+ [2,'Phred score','Quality score Q = -10 log10(P(error)).'],
+ [2,'CPM','Counts per million mapped reads; a library-size-scaled quantity.'],
+ [2,'TPM','Transcripts per million, calculated from length-normalized abundance.'],
+ [2,'Log2 fold change','Base-2 logarithm of a ratio; +1 is a doubling, -1 is a halving.'],
+ [2,'Differential expression','Statistical comparison of gene or transcript abundance across conditions.'],
+ [2,'Batch effect','Systematic technical variation associated with processing batches.'],
+ [3,'Proteome','The protein complement of a biological system under specified conditions.'],
+ [3,'Mass spectrometry','Measurement of ions by mass-to-charge ratio and signal.'],
+ [3,'PTM','Post-translational modification: a chemical change after protein synthesis.'],
+ [3,'PDB','Protein Data Bank archive of experimentally determined macromolecular structures.'],
+ [3,'pLDDT','Predicted local structural confidence for individual residues.'],
+ [3,'RMSD','Root-mean-square deviation of corresponding atom positions after a defined comparison.'],
+ [3,'Molecular docking','Computational prediction of candidate molecular binding poses.'],
+ [3,'PSM','Peptide-spectrum match: an assignment of a mass spectrum to a peptide sequence.'],
+ [3,'FDR','False discovery rate: expected proportion of false discoveries among reported discoveries.'],
+ [3,'Tertiary structure','Overall three-dimensional folding of a polypeptide chain.']
+];
+const TOOLS_DIRECTORY=[
+ ['NCBI Nucleotide','Sequence databases','Retrieve nucleotide sequences and accession records.','https://www.ncbi.nlm.nih.gov/nuccore/'],
+ ['NCBI BLAST','Alignment','Search biological sequences and inspect similarity hits.','https://blast.ncbi.nlm.nih.gov/Blast.cgi'],
+ ['Clustal Omega','Alignment','Generate multiple sequence alignments.','https://www.ebi.ac.uk/jdispatcher/msa/clustalo'],
+ ['Ensembl','Genomics','Explore genome assemblies, genes and variants.','https://www.ensembl.org/'],
+ ['NCBI GEO','Transcriptomics','Explore public functional genomics datasets.','https://www.ncbi.nlm.nih.gov/geo/'],
+ ['NCBI SRA','Genomics','Find archived high-throughput sequencing reads.','https://www.ncbi.nlm.nih.gov/sra'],
+ ['UniProt','Proteomics','Find protein sequences and functional annotations.','https://www.uniprot.org/'],
+ ['RCSB PDB','Structure','Explore experimentally determined macromolecular structures.','https://www.rcsb.org/'],
+ ['AlphaFold DB','Structure','Explore predicted protein structures and confidence information.','https://alphafold.ebi.ac.uk/'],
+ ['STRING','Proteomics','Explore protein association networks.','https://string-db.org/'],
+ ['EMBL-EBI Training','Learning','Free bioinformatics learning materials.','https://www.ebi.ac.uk/training/'],
+ ['Google Colab','Coding','Run interactive Python notebooks in a browser.','https://colab.research.google.com/']
+];
+
+</script>
+<script>
+const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
+let mistakes=readLocal('bog-mistakes-v3',{}), history=readLocal('bog-history-v3',[]), solved=readLocal('bog-challenges-v3',[]), learned=readLocal('bog-flashcards-v3',[]);
+if(!mistakes||Array.isArray(mistakes)||typeof mistakes!=='object')mistakes={};
+if(!Array.isArray(history))history=[];if(!Array.isArray(solved))solved=[];if(!Array.isArray(learned))learned=[];
+const toolkitLinks=[
+ ['foundations','Stage 1 refresher','Python, R and Linux essentials'],
+ ['challenges','Coding challenges','16 exercises with solutions'],
+ ['practice','Practice & mock exam','200 questions, difficulty levels and a timer'],
+ ['mistakes','Mistake bank','Review and retry missed questions'],
+ ['flashcards','Flashcards','40 active-recall cards'],
+ ['glossary','Glossary','Search key bioinformatics terms'],
+ ['notes','Personal notes','Keep your study notes on this device'],
+ ['tools','Bioinformatics tools','Databases and analysis tools'],
+ ['feedback','Report an issue','Send corrections to the maintainer']
+];
+function toolkitCards(){return toolkitLinks.map(([url,title,desc])=>`<a class="card toolkit-card" href="#${url}"><h3>${safe(title)}</h3><p>${safe(desc)}</p><span class="mini-link">Open</span></a>`).join('')}
+function toolkit(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Independent practice</span><h1>Study toolkit</h1><p class="muted">Prepare for the previous cohort's topics with original exercises and study tools.</p></div><div class="grid">${toolkitCards()}</div>`}
+function subheading(title,desc){return `<a class="mini-link" href="#toolkit">Study toolkit</a><div class="page-intro"><h1>${safe(title)}</h1><p class="muted">${safe(desc)}</p></div>`}
+function foundations(){root.innerHTML=subheading('Stage 1 refresher','Review the essentials of Python, R and Linux. This is an independent refresher, not a complete official Stage 1 syllabus.')+`<div class="row foundation-tabs">${FOUNDATIONS.map((l,i)=>`<button data-foundation="${i}" class="button ${i?'secondary':''}">${safe(l.name)}</button>`).join('')}</div><div id="foundation-content"></div>`;let show=i=>{const f=FOUNDATIONS[i];document.querySelectorAll('[data-foundation]').forEach(b=>b.classList.toggle('secondary',Number(b.dataset.foundation)!==i));document.getElementById('foundation-content').innerHTML=`<div class="section-head"><div><h2>${safe(f.name)}</h2><p class="muted">${safe(f.desc)}</p></div><a class="mini-link" target="_blank" rel="noopener" href="${safe(f.link)}">Official reference</a></div>${f.lessons.map(([title,description,code])=>`<article class="lesson"><h3>${safe(title)}</h3><p>${safe(description)}</p><pre class="codebox"><code>${safe(code)}</code></pre></article>`).join('')}<a class="button" href="#challenges">Try coding challenges</a>`};document.querySelectorAll('[data-foundation]').forEach(b=>b.onclick=()=>show(Number(b.dataset.foundation)));show(0)}
+function challenges(){root.innerHTML=subheading('Coding challenges','Run the provided starter code in your own Python, R or Bash environment, then enter the requested output. Solutions are available after you try.')+`<div class="row-between"><div><label for="lang">Language</label><select id="lang"><option>All</option><option>Python</option><option>R</option><option>Linux</option></select></div><strong id="challenge-progress">${solved.length}/${CHALLENGES.length} solved</strong></div><p><a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="mini-link">Open Google Colab for Python</a></p><div id="challenge-list"></div>`;function show(){const lang=document.getElementById('lang').value;document.getElementById('challenge-list').innerHTML=CHALLENGES.map((c,i)=>({c,i})).filter(({c})=>lang==='All'||c[0]===lang).map(({c,i})=>`<article class="card challenge"><div class="row-between"><span class="tag">${safe(c[0])} · ${safe(c[1])}</span>${solved.includes(i)?'<span class="good-label">Solved</span>':''}</div><h3>${safe(c[2])}</h3><p>${safe(c[3])}</p><pre class="codebox"><code>${safe(c[4])}</code></pre><div class="answer-row"><input id="output-${i}" aria-label="Your output for ${safe(c[2])}" placeholder="Enter output"><button data-check="${i}" class="button">Check output</button></div><p id="feedback-${i}" aria-live="polite" class="small"></p><details><summary>Show solution</summary><pre class="codebox"><code>${safe(c[6])}</code></pre><p>Expected output: <code>${safe(c[5])}</code></p></details></article>`).join('');document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.check),v=document.getElementById('output-'+i).value.trim().replace(/\s+/g,' '),expect=CHALLENGES[i][5],ok=v!==''&&(v===expect||(!isNaN(Number(expect))&&!isNaN(Number(v))&&Number(v)===Number(expect)));document.getElementById('feedback-'+i).textContent=ok?'Correct output!':'Not quite. Check the requested format and run your code again.';document.getElementById('feedback-'+i).className=ok?'good-label':'error-label';if(ok){solved=[...new Set([...solved,i])];store('bog-challenges-v3',solved);document.getElementById('challenge-progress').textContent=solved.length+'/'+CHALLENGES.length+' solved';}})};document.getElementById('lang').onchange=show;show()}
+function flashcards(){root.innerHTML=subheading('Flashcards','Try to recall each meaning before revealing the answer. Mark a card as mastered only when you can explain it.')+`<div class="row-between"><div><label for="flash-topic">Topic</label><select id="flash-topic"><option value="all">All days</option>${GUIDE.days.map((d,i)=>`<option value="${i}">Day ${i+1}</option>`).join('')}</select></div><span id="flash-count" class="muted"></span></div><div id="flash-area"></div>`;let list=[],index=0,revealed=false;function draw(){const item=list[index],i=item.i,f=item.f;document.getElementById('flash-count').textContent=learned.length+'/'+FLASH.length+' mastered';document.getElementById('flash-area').innerHTML=`<section class="card flash-card"><div class="row-between"><span class="tag">Day ${f[0]+1}</span><span class="muted small">${index+1} / ${list.length}</span></div><div class="flash-content"><h2>${safe(f[1])}</h2>${revealed?`<p>${safe(f[2])}</p>`:'<p class="muted">Recall the definition, then reveal it.</p>'}</div><div class="row flash-actions"><button id="flip" class="button">${revealed?'Hide answer':'Reveal answer'}</button><button id="master" class="button secondary" ${!revealed&&!learned.includes(i)?'disabled':''}>${learned.includes(i)?'Mark unmastered':'Mark mastered'}</button></div></section><div class="row-between"><button class="button secondary" id="flash-prev" ${index===0?'disabled':''}>Previous</button><button class="button secondary" id="flash-shuffle">Shuffle</button><button class="button" id="flash-next" ${index===list.length-1?'disabled':''}>Next</button></div>`;document.getElementById('flip').onclick=()=>{revealed=!revealed;draw()};document.getElementById('master').onclick=()=>{learned=learned.includes(i)?learned.filter(n=>n!==i):[...learned,i];store('bog-flashcards-v3',learned);draw()};document.getElementById('flash-prev').onclick=()=>{index--;revealed=false;draw()};document.getElementById('flash-next').onclick=()=>{index++;revealed=false;draw()};document.getElementById('flash-shuffle').onclick=()=>{list=shuffle(list);index=0;revealed=false;draw()}}function reset(){let t=document.getElementById('flash-topic').value;list=FLASH.map((f,i)=>({f,i})).filter(({f})=>t==='all'||Number(t)===f[0]);index=0;revealed=false;draw()}document.getElementById('flash-topic').onchange=reset;reset()}
+function glossary(){root.innerHTML=subheading('Bioinformatics glossary','Search 40 key terms and their definitions.')+'<input class="search-box" id="term-search" placeholder="Search terms or definitions..." aria-label="Search glossary"><div id="terms"></div>';const input=document.getElementById('term-search');function show(){const query=input.value.trim().toLowerCase(),items=FLASH.filter(f=>[f[1],f[2]].join(' ').toLowerCase().includes(query)).sort((a,b)=>a[1].localeCompare(b[1]));document.getElementById('terms').innerHTML=items.length?items.map(f=>`<article class="lesson term"><div class="row-between"><h3>${safe(f[1])}</h3><span class="tag">Day ${f[0]+1}</span></div><p>${safe(f[2])}</p></article>`).join(''):'<p class="muted">No matching terms.</p>'}input.oninput=show;show()}
+function notes(){let saved=readLocal('bog-notes-v3',{});if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};root.innerHTML=subheading('Personal notes','Notes are saved in this browser only. Export a copy before clearing browser data or switching devices.')+`<section class="card"><label for="note-day">Notebook</label><select id="note-day"><option value="general">General</option>${GUIDE.days.map((d,i)=>`<option value="${i}">Day ${i+1} · ${safe(d.title)}</option>`).join('')}</select><label for="note-text" style="margin-top:18px">Your notes</label><textarea id="note-text" rows="14" placeholder="Write your key takeaways, questions and code snippets..."></textarea><div class="row-between"><span id="note-status" class="muted small">Saved locally</span><button id="export-notes" class="button secondary">Export all notes</button></div></section>`;const box=document.getElementById('note-text'),select=document.getElementById('note-day');const load=()=>{box.value=saved[select.value]||''};select.onchange=load;box.oninput=()=>{saved[select.value]=box.value;store('bog-notes-v3',saved);document.getElementById('note-status').textContent='Saved locally'};document.getElementById('export-notes').onclick=()=>{const body=['General',...GUIDE.days.map((d,i)=>'Day '+(i+1)+' — '+d.title)].map((k,i)=>k+'\n'+'='.repeat(12)+'\n'+(saved[i===0?'general':String(i-1)]||'')+'\n').join('\n');const url=URL.createObjectURL(new Blob([body],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download='bioinformatics-study-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};load()}
+function toolsPage(){root.innerHTML=subheading('Useful bioinformatics tools','Explore the original databases, analysis services and learning resources.')+`<label for="tool-category">Category</label><select id="tool-category"><option>All</option>${[...new Set(TOOLS_DIRECTORY.map(t=>t[1]))].map(x=>`<option>${safe(x)}</option>`).join('')}</select><div id="tool-list" class="resources" style="margin-top:18px"></div>`;function show(){const filter=document.getElementById('tool-category').value;document.getElementById('tool-list').innerHTML=TOOLS_DIRECTORY.filter(t=>filter==='All'||t[1]===filter).map(t=>docRow('Tool',t[0],t[2],t[3],'Open')).join('')}document.getElementById('tool-category').onchange=show;show()}
+function feedback(){root.innerHTML=subheading('Report an issue','Help improve this independent student resource. Send a correction, broken link or suggestion to the maintainer on X or Telegram.')+`<section class="card"><label for="issue-topic">Issue type</label><select id="issue-topic"><option>Incorrect answer or explanation</option><option>Broken link</option><option>Missing material</option><option>Other suggestion</option></select><label for="issue-detail">Describe the issue</label><textarea rows="5" id="issue-detail" placeholder="Include the day, question, link or section, and a suggested correction."></textarea><div class="row"><button id="copy-issue" class="button">Copy report</button><a href="https://x.com/w_1ale" class="button secondary" target="_blank" rel="noopener">Contact @w_1ale on X</a><a href="https://t.me/booo0x" class="button secondary" target="_blank" rel="noopener">Contact @booo0x on Telegram</a></div><p id="issue-status" class="muted small">Reports are not automatically submitted or stored.</p></section>`;document.getElementById('copy-issue').onclick=async()=>{const detail=document.getElementById('issue-detail').value.trim();if(!detail){document.getElementById('issue-status').textContent='Please describe the issue first.';return}const text='Bioinformatics Study Guide — '+document.getElementById('issue-topic').value+'\n'+detail;try{await navigator.clipboard.writeText(text);document.getElementById('issue-status').textContent='Copied. Paste your report into a message on X or Telegram.'}catch{document.getElementById('issue-status').textContent='Copy failed. Select and copy your description manually.'}}}
+
+</script>
+<script>
+const root = document.getElementById('main');
+const safe = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done=[], checklist=[], theme='light';
+try{done=JSON.parse(localStorage.getItem('bog-days')||'[]');checklist=JSON.parse(localStorage.getItem('bog-plan')||'[]');theme=localStorage.getItem('bog-theme')||'light'}catch{}
+if(!Array.isArray(done)) done=[]; if(!Array.isArray(checklist))checklist=[];
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+document.documentElement.dataset.theme=theme;
+document.getElementById('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('bog-theme',theme)}catch{};document.getElementById('theme').textContent=theme==='dark'?'☀':'☾'};
+document.getElementById('theme').textContent=theme==='dark'?'☀':'☾';
+const base='https://kaust-academy.github.io/2026_Introduction_To_BI/';
+let quiz=null, selected=null, submitted=false, pendingTopic=null;
+const plans=[
+ ['Day 1 · Refresh the foundations','Python strings, lists, functions and reading files; revise DNA/RNA/protein.','1–2 hours'],
+ ['Day 2 · Biological databases','Open Day 1 slides, complete both official Colabs, then practise its topic questions.','2–3 hours'],
+ ['Day 3 · Sequence alignment','Study module 2, use BLAST and interpret coverage, identity and E-value.','2–3 hours'],
+ ['Day 4 · Phylogenetic trees','Revisit module 2; practise reading Newick and clades, then take a topic quiz.','1–2 hours'],
+ ['Day 5 · Genomics & metagenomics','Study the first half of module 3; practise read depth and variant formats.','2–3 hours'],
+ ['Day 6 · Transcriptomics','Finish Day 3 slides, open the afternoon Colab and practise expression-analysis questions.','2–3 hours'],
+ ['Day 7 · Proteomics','Complete Day 4 slides and the available morning Colab; watch the structural bioinformatics videos.','2–3 hours'],
+ ['Day 8 · Mixed practice','Take a mixed 25- or 50-question mock exam without notes; revisit every incorrect answer.','1–2 hours'],
+ ['Day 9 · Rehearse independently','Repeat the available official Colabs and focus on difficult questions.','2–3 hours']
+];
+function dayNav(active){document.getElementById('day-nav').innerHTML=GUIDE.days.map((d,i)=>`<a class="side-link ${active===i?'active':''}" href="#day-${i+1}"><span class="day-dot">${done.includes(i)?'✓':'D'+(i+1)}</span><span>${safe(d.title)}</span></a>`).join('');document.getElementById('side-progress').innerHTML=`<div class="progress-label"><span>Study progress</span><strong>${done.length}/4 modules</strong></div><div class="progress-bar"><span style="width:${done.length/4*100}%"></span></div>`}
+function archiveNotice(){return '<div class="archive-notice"><strong>Previous cohort materials — January 2026</strong><span>These slides and Colabs are from the previous Stage 2 program. The upcoming cohort may have different content, labs or assessment requirements.</span></div>'}
+function cards(){return GUIDE.days.map((d,i)=>`<a href="#day-${i+1}" class="card day-card"><div class="card-meta"><span class="tag">Day ${i+1}${done.includes(i)?' · Complete':''}</span><span class="muted small">${d.pages} slide pages</span></div><h3>${safe(d.title)}</h3><div class="card-resources"><span>Slides</span><span>${d.afternoon?'2 Colabs':'1 Colab'}</span><span>${d.videos.length} videos</span></div><div class="mini-link" style="margin-top:13px">Open day materials</div></a>`).join('')}
+function home(){root.innerHTML=`<section class="hero"><span class="eyebrow">KAUST Academy · Bioinformatics track</span><h1>Stage 2 Study Guide</h1><p>Official training slides and Colab links, selected video tutorials, and an original question bank for independent preparation.</p><p class="hero-credit">Created by <strong>Waleed Turki Alotaibi</strong> · <a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a></p><div class="hero-actions"><a class="button" href="#day-${[0,1,2,3].find(i=>!done.includes(i))+1||1}">Open study materials</a><a class="button secondary" href="#practice">Take a practice quiz</a></div></section>${archiveNotice()}<div class="stat-row"><div class="stat"><strong>4</strong><span>Training days</span></div><div class="stat"><strong>${QUESTIONS.length}</strong><span>Original questions</span></div><div class="stat"><strong>7</strong><span>Official Colab links</span></div></div><div class="section-head"><h2>Daily materials</h2><a class="mini-link" href="#plan">View study plan</a></div><div class="grid">${cards()}</div><div class="section-head"><h2>Study toolkit</h2><a class="mini-link" href="#toolkit">View all tools</a></div><div class="grid">${toolkitCards()}</div><p class="muted small" style="margin-top:20px">Independent student initiative. Not affiliated with or endorsed by KAUST Academy.</p>`}
+function learn(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Previous cohort · Stage 2</span><h1>Daily materials</h1></div>${archiveNotice()}<div class="grid">${cards()}</div>`}
+function docRow(type,title,meta,url,label){return `<a class="resource file-row" target="_blank" rel="noopener" href="${safe(url)}"><span class="file-icon">${safe(type)}</span><div class="file-text"><h3>${safe(title)}</h3><p>${safe(meta)}</p></div><span class="mini-link">${safe(label)}</span></a>`}
+function day(i){let d=GUIDE.days[i];const notebook=(lab,period)=>lab?docRow('NB',period+' · '+lab[0],lab[2]||'Official Google Colab notebook',lab[1],'Open Colab'):`<div class="resource unavailable"><span class="file-icon">NB</span><div class="file-text"><h3>${period} · Colab not published</h3><p>No separate afternoon notebook is listed on the official 2026 materials page.</p></div></div>`;root.innerHTML=`<div class="page-intro"><span class="eyebrow">Day ${i+1} · January 2026</span><h1>${safe(d.title)}</h1><a href="${base+d.source}" target="_blank" rel="noopener" class="mini-link">Official KAUST materials page</a></div>${archiveNotice()}<section class="resource-section"><h2>Lecture slides</h2><div class="resources">${docRow('PDF', 'Day '+(i+1)+' lecture slides',d.pages+' pages · Official KAUST Academy presentation',base+d.slides,'Open PDF')}${d.extra.map(x=>docRow('PDF',x[0],'Official reference handout',base+x[1],'Open PDF')).join('')}</div></section><section class="resource-section"><h2>Google Colab labs</h2><div class="resources">${notebook(d.morning,'Morning')}${notebook(d.afternoon,'Afternoon')}</div></section><section class="resource-section"><div class="section-head"><h2>Supplementary YouTube videos</h2><span class="muted small">Independent tutorials</span></div><div class="resources">${d.videos.map(v=>`<a class="resource video-row" href="https://www.youtube.com/watch?v=${safe(v[2])}${v[4]?'&amp;t='+v[4]+'s':''}" target="_blank" rel="noopener"><span class="video-icon" aria-hidden="true">▶</span><div class="file-text"><h3>${safe(v[0])}</h3><p class="video-channel">${safe(v[1])}</p><p>${safe(v[3])}</p></div><span class="mini-link">Watch</span></a>`).join('')}</div></section><section class="day-actions"><h2>Practice Day ${i+1}</h2><p class="muted">50 original questions from this topic.</p><div class="row"><button class="button" id="day-quiz">Start topic quiz</button><button class="button secondary" id="complete">${done.includes(i)?'Mark incomplete':'Mark day complete'}</button>${i<3?`<a class="button secondary" href="#day-${i+2}">Next day</a>`:''}</div></section>`;document.getElementById('complete').onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store('bog-days',done);dayNav(i);day(i)};document.getElementById('day-quiz').onclick=()=>{pendingTopic=String(i);location.hash='practice'}}
+// Existing questions are classified by the cognitive demand of each item.
+const oldAdvanced=new Set([5,11,14,15,20,22,27,28,48,56,60,63,65,68,75,77,78,79,80,81,87,90,92,96,98,99]);
+const oldIntermediate=new Set([1,2,3,6,7,8,10,12,16,17,18,19,21,23,26,29,31,36,37,38,39,41,44,45,46,47,49,50,51,52,54,55,57,58,59,61,64,69,70,71,72,73,74,76,82,84,85,88,89,91,93,94,95,97]);
+const questionLevel=(q,i)=>q[5]||(oldAdvanced.has(i)?'Advanced':oldIntermediate.has(i)?'Intermediate':'Beginner');
+const allQuestions=QUESTIONS.map((q,i)=>({id:i,day:q[0],question:q[1],options:q[2],correct:q[3],why:q[4],level:questionLevel(q,i)}));
+let quizTimer=null,pendingRetry=false;
+function stopTimer(){if(quizTimer!==null){clearInterval(quizTimer);quizTimer=null}}
+function shuffle(arr){let a=[...arr];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function practice(){
+ stopTimer();quiz=null;
+ root.innerHTML=`<div class="page-intro"><span class="eyebrow">Original question bank</span><h1>Practice &amp; mock exam</h1><p class="muted">Choose topics and difficulty. Learn with instant feedback or simulate an exam with a timed session.</p></div>${archiveNotice()}<div class="stat-row"><div class="stat"><strong>${QUESTIONS.length}</strong><span>Questions</span></div><div class="stat"><strong>${Object.keys(mistakes).length}</strong><span>Unmastered mistakes</span></div><div class="stat"><strong>${history.length}</strong><span>Recent sessions</span></div></div><section class="card"><h2>Build your quiz</h2><p>Original practice questions — not actual KAUST exam questions.</p><div class="quiz-config"><div><label for="topic">Topic</label><select id="topic"><option value="all">All days</option>${GUIDE.days.map((d,i)=>`<option value="${i}">Day ${i+1} · 50 questions</option>`).join('')}</select></div><div><label for="level">Difficulty</label><select id="level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div><label for="mode">Mode</label><select id="mode"><option value="practice">Practice · instant feedback</option><option value="mock">Mock · timed</option></select></div><div><label for="length">Quiz length</label><select id="length"></select></div><div id="time-config" hidden><label for="minutes">Time limit</label><select id="minutes"><option value="auto">1 minute per question</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div></div><div class="row-between"><span id="available-count" class="muted small"></span><button class="button" id="start-quiz">Start quiz</button></div></section><section class="card toolkit-summary"><div class="row-between"><div><h2>Mistake bank</h2><p>Retry questions you missed until you master them.</p></div><a class="button secondary" href="#mistakes">Review mistakes</a></div></section>${historyPanel()}`;
+ const topic=document.getElementById('topic'),level=document.getElementById('level'),length=document.getElementById('length'),mode=document.getElementById('mode');
+ function pool(){return allQuestions.filter(q=>(topic.value==='all'||Number(topic.value)===q.day)&&(level.value==='all'||level.value===q.level))}
+ function lengths(){const n=pool().length,old=Number(length.value)||25, choices=[...new Set([5,10,25,50,100,200,n].filter(x=>x>0&&x<=n))].sort((a,b)=>a-b);length.innerHTML=choices.map(x=>`<option value="${x}">${x} questions</option>`).join('');length.value=String(choices.includes(old)?old:choices.filter(x=>x<=old).at(-1)||choices[0]);document.getElementById('available-count').textContent=n+' questions available';document.getElementById('start-quiz').disabled=n===0}
+ topic.onchange=level.onchange=lengths;mode.onchange=()=>document.getElementById('time-config').hidden=mode.value!=='mock';lengths();
+ document.getElementById('start-quiz').onclick=()=>startQuiz(topic.value,mode.value,Number(length.value),level.value,document.getElementById('minutes').value);
+}
+function startQuiz(topic,mode,limit=25,level='all',minutes='auto',retry=false){
+ stopTimer();const pool=allQuestions.filter(q=>(topic==='all'||q.day===Number(topic))&&(level==='all'||q.level===level)&&(!retry||Object.hasOwn(mistakes,q.id)));
+ if(!pool.length){quiz=null;mistakesPage();return}
+ const items=shuffle(pool).slice(0,limit).map(q=>{const choices=shuffle(q.options.map((t,i)=>({t,correct:i===q.correct})));return {...q,choices,correct:choices.findIndex(x=>x.correct)}});
+ quiz={items,index:0,answers:[],mode,retry,deadline:mode==='mock'?Date.now()+60000*(minutes==='auto'?items.length:Number(minutes)):null,finished:false};
+ analyticsEvent(retry?'mistake_quiz_start':mode==='mock'?'mock_start':'quiz_start');
+ selected=null;submitted=false;renderQuestion();
+ if(mode==='mock'){quizTimer=setInterval(updateTimer,250);updateTimer()}
+}
+function updateTimer(){if(!quiz||quiz.finished||!quiz.deadline){stopTimer();return}const remaining=Math.max(0,Math.ceil((quiz.deadline-Date.now())/1000)),el=document.getElementById('quiz-clock');if(el){el.textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');el.classList.toggle('timer-warning',remaining<=60)}if(remaining===0)results(true)}
+function renderQuestion(){if(!quiz)return practice();const q=quiz.items[quiz.index];root.innerHTML=`<div class="row-between"><span class="eyebrow">${quiz.retry?'Mistake review':quiz.mode==='mock'?'Timed mock exam':'Practice session'}</span><div class="row">${quiz.mode==='mock'?'<strong id="quiz-clock" class="clock" aria-label="Time remaining"></strong>':''}<button id="exit-quiz" class="button secondary">End session</button></div></div><section class="card question-card" style="margin-top:20px"><div class="row-between"><strong>Question ${quiz.index+1} of ${quiz.items.length}</strong><span class="tag">Day ${q.day+1} · ${safe(q.level)}</span></div><div class="progress-bar"><span style="width:${quiz.index/quiz.items.length*100}%"></span></div><h2>${safe(q.question)}</h2><div id="choices">${q.choices.map((c,i)=>`<button class="option ${selected===i?'selected':''} ${submitted&&quiz.mode==='practice'?(i===q.correct?'correct':i===selected?'incorrect':''):''}" data-choice="${i}" ${submitted?'disabled':''} aria-pressed="${selected===i}"><span class="letter">${'ABCD'[i]}</span><span>${safe(c.t)}</span></button>`).join('')}</div>${submitted&&quiz.mode==='practice'?`<div class="notice"><strong>${selected===q.correct?'Correct':'Not quite'}</strong><p>${safe(q.why)}</p></div>`:''}<div class="row-between" style="margin-top:18px"><span class="muted small">${quiz.mode==='mock'?'Answers revealed at the end.':'Choose one answer.'}</span><button id="quiz-next" class="button" ${selected===null?'disabled':''}>${submitted||quiz.mode==='mock'?(quiz.index===quiz.items.length-1?'Finish':'Next question'):'Check answer'}</button></div></section>`;
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(!submitted){selected=Number(b.dataset.choice);if(quiz.mode==='mock')quiz.answers[quiz.index]=selected;renderQuestion()}});
+ document.getElementById('exit-quiz').onclick=()=>{if(confirm('End this session and review your results? Unanswered questions count as incorrect.'))results()};
+ document.getElementById('quiz-next').onclick=()=>{if(selected===null)return;if(!submitted){quiz.answers[quiz.index]=selected;submitted=true;if(quiz.mode==='practice'){renderQuestion();return}}quiz.index++;selected=null;submitted=false;if(quiz.index>=quiz.items.length)results();else renderQuestion()};if(quiz.mode==='mock')updateTimer();
+}
+function historyPanel(){if(!history.length)return '';return `<section style="margin-top:25px"><h2>Recent sessions</h2><div class="resources">${history.slice(0,6).map(h=>`<div class="resource"><div><h3>${safe(h.mode)} · ${h.total} questions</h3><p>${safe(new Date(h.date).toLocaleDateString())}</p></div><strong>${h.correct}/${h.total} · ${Math.round(h.correct/h.total*100)}%</strong></div>`).join('')}</div></section>`}
+function results(timedOut=false){if(!quiz||quiz.finished)return;quiz.finished=true;stopTimer();const allAnswered=quiz.items.every((q,i)=>quiz.answers[i]!==undefined);analyticsEvent((quiz.retry?'mistake_quiz':quiz.mode==='mock'?'mock':'quiz')+(allAnswered?'_complete':'_ended_early'));const correct=quiz.items.filter((q,i)=>quiz.answers[i]===q.correct).length;const errors=quiz.items.map((q,i)=>({q,i})).filter(({q,i})=>quiz.answers[i]!==q.correct);
+ quiz.items.forEach((q,i)=>{if(quiz.answers[i]===q.correct){delete mistakes[q.id]}else if(quiz.answers[i]!==undefined){mistakes[q.id]=(Number(mistakes[q.id])||0)+1}});store('bog-mistakes-v3',mistakes);
+ const result={date:new Date().toISOString(),correct,total:quiz.items.length,mode:quiz.retry?'Mistake review':quiz.mode==='mock'?'Mock exam':'Practice'};history=[result,...history].slice(0,30);store('bog-history-v3',history);
+ const breakdown=([0,1,2,3].map(i=>({name:'Day '+(i+1),qs:quiz.items.map((q,k)=>({q,k})).filter(({q})=>q.day===i)}))).filter(x=>x.qs.length).map(x=>({name:x.name,total:x.qs.length,correct:x.qs.filter(({q,k})=>quiz.answers[k]===q.correct).length}));
+ const weakest=[...breakdown].sort((a,b)=>a.correct/a.total-b.correct/b.total)[0];
+ root.innerHTML=`<span class="eyebrow">${timedOut?'Time is up':'Session complete'}</span><section class="card" style="margin:15px 0"><div class="score">${correct}/${quiz.items.length}</div><h2>${Math.round(correct/quiz.items.length*100)}% correct</h2><p class="muted">${errors.length===0?'Excellent work. Try explaining the concepts without notes.':`Focus your next review on ${safe(weakest.name)} and retry missed questions.`}</p><div class="row"><button id="again" class="button">New quiz</button><a class="button secondary" href="#mistakes">Review mistake bank</a></div></section><section class="card"><h2>Performance by topic</h2>${breakdown.map(x=>`<div class="score-row"><div class="row-between"><strong>${x.name}</strong><span>${x.correct}/${x.total} · ${Math.round(100*x.correct/x.total)}%</span></div><div class="progress-bar"><span style="width:${100*x.correct/x.total}%"></span></div></div>`).join('')}</section><h2 style="margin-top:25px">${errors.length?'Review incorrect and unanswered questions':'Answer review'}</h2>${(errors.length?errors:quiz.items.map((q,i)=>({q,i}))).map(({q,i})=>`<div class="lesson"><span class="tag">Day ${q.day+1} · ${safe(q.level)}</span><h3 style="margin-top:10px">${safe(q.question)}</h3><p><strong>Your answer:</strong> ${quiz.answers[i]===undefined?'Not answered':safe(q.choices[quiz.answers[i]].t)}</p><p><strong>Correct answer:</strong> ${safe(q.choices[q.correct].t)}</p><p class="muted">${safe(q.why)}</p></div>`).join('')}`;document.getElementById('again').onclick=practice;
+}
+function mistakesPage(){const items=allQuestions.filter(q=>Object.hasOwn(mistakes,q.id));root.innerHTML=subheading('Mistake bank','Incorrect submitted answers are saved in this browser. Answer a question correctly in a later session to remove it from this bank.')+`<section class="card"><div class="row-between"><div><h2>${items.length} questions to review</h2><p>${items.length?'Retry missed questions with instant explanations.':'No mistakes saved yet. Finish a quiz to start building your bank.'}</p></div>${items.length?'<button class="button" id="retry-mistakes">Retry mistakes</button>':'<a href="#practice" class="button">Take a quiz</a>'}</div></section>${items.map(q=>`<article class="lesson"><div class="row-between"><span class="tag">Day ${q.day+1} · ${safe(q.level)}</span><span class="muted small">Missed ${Number(mistakes[q.id])} time(s)</span></div><h3 style="margin-top:9px">${safe(q.question)}</h3><details><summary>Reveal answer</summary><p><strong>${safe(q.options[q.correct])}</strong></p><p>${safe(q.why)}</p></details></article>`).join('')}`;const b=document.getElementById('retry-mistakes');if(b)b.onclick=()=>{pendingRetry=true;location.hash='practice'}}
+
+function plan(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Suggested preparation schedule</span><h1>9-day study plan</h1><p class="muted">A flexible plan, not an academy deadline. Allow roughly 1–3 focused hours a day, adapting to your starting point. Check off each task only when you can explain or perform it independently.</p></div><div class="progress-label"><span>Plan progress</span><strong>${checklist.length}/9</strong></div><div class="progress-bar"><span style="width:${checklist.length/9*100}%"></span></div><div class="plan-list">${plans.map((p,i)=>`<article class="plan-item ${checklist.includes(i)?'done':''}"><input type="checkbox" id="plan-${i}" ${checklist.includes(i)?'checked':''}><label for="plan-${i}"><h3>${safe(p[0])}</h3><p>${safe(p[1])}</p></label><span class="tag">${safe(p[2])}</span></article>`).join('')}</div><p class="muted small">Progress is stored locally on this browser only.</p>`;plans.forEach((_,i)=>document.getElementById('plan-'+i).onchange=e=>{checklist=e.target.checked?[...new Set([...checklist,i])]:checklist.filter(x=>x!==i);store('bog-plan',checklist);plan();document.getElementById('plan-'+i).focus()})}
+function resources(){root.innerHTML=`<div class="page-intro"><span class="eyebrow">Further learning</span><h1>Trusted resources</h1><p class="muted">Use the academy's original materials for the exact curriculum. The external databases and tutorials below help you practise independently.</p></div><div class="resources">${GUIDE.sources.map(s=>`<a class="resource" target="_blank" rel="noopener" href="${safe(s[2])}"><div><h3>${safe(s[0])}</h3><p>${safe(s[1])}</p></div><span class="mini-link">Open</span></a>`).join('')}</div><div class="notice"><strong>Content &amp; corrections</strong><p>The materials link directly to the official January 2026 curriculum. Supplementary videos are independently selected. Practice questions are newly authored, not official assessment questions. Check your upcoming cohort's instructions.</p><p>Created by Waleed Turki Alotaibi · <a href="https://x.com/w_1ale" target="_blank" rel="noopener">X: @w_1ale</a> · <a href="https://t.me/booo0x" target="_blank" rel="noopener">Telegram: @booo0x</a>.</p></div>`}
+function render(){stopTimer();let route=location.hash.slice(1)||'home';let i=/^day-[1-4]$/.test(route)?Number(route.slice(-1))-1:-1;let active=i>=0?'learn':toolkitLinks.some(x=>x[0]===route)&&route!=='practice'?'toolkit':route;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===active));dayNav(i);if(i>=0)day(i);else if(route==='learn')learn();else if(route==='practice'){quiz=null;if(pendingRetry){pendingRetry=false;startQuiz('all','practice',200,'all','auto',true)}else if(pendingTopic!==null){const topic=pendingTopic;pendingTopic=null;startQuiz(topic,'practice',50)}else practice()}else if(route==='plan')plan();else if(route==='resources')resources();else if(route==='toolkit')toolkit();else if(route==='foundations')foundations();else if(route==='challenges')challenges();else if(route==='mistakes')mistakesPage();else if(route==='flashcards')flashcards();else if(route==='glossary')glossary();else if(route==='notes')notes();else if(route==='tools')toolsPage();else if(route==='feedback')feedback();else home();window.scrollTo(0,0);root.focus({preventScroll:true})}
+// Privacy-conscious Umami analytics. Only fixed routes and event categories are sent.
+const analyticsRoutes=new Set(['home','learn','practice','toolkit','plan','resources','day-1','day-2','day-3','day-4','foundations','challenges','mistakes','flashcards','glossary','notes','tools','feedback']);
+const analyticsEvents=new Set(['open_slides','open_colab','open_video','open_resource','quiz_start','quiz_complete','quiz_ended_early','mock_start','mock_complete','mock_ended_early','mistake_quiz_start','mistake_quiz_complete','mistake_quiz_ended_early']);
+const analyticsOptOutKey='umami.disabled';
+let analyticsReady=false;
+function analyticsRoute(){const route=location.hash.slice(1)||'home';return analyticsRoutes.has(route)?route:'home'}
+function browserPrivacySignal(){return navigator.doNotTrack==='1'||navigator.doNotTrack==='yes'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true}
+function analyticsAllowed(){try{return !browserPrivacySignal()&&!localStorage.getItem(analyticsOptOutKey)}catch{return false}}
+window.bioAnalyticsBeforeSend=function(type,payload){
+ if(!analyticsAllowed()||!payload||type!=='event')return false;
+ if(payload.name&&!analyticsEvents.has(payload.name))return false;
+ // Never transmit arbitrary URL parameters, sections, reference paths, or user-entered data.
+ const cleaned={...payload,url:'/bio/#'+analyticsRoute(),title:'Bioinformatics Study Guide'};
+ delete cleaned.data;delete cleaned.id;delete cleaned.errors;
+ if(cleaned.referrer){try{cleaned.referrer=new URL(cleaned.referrer).origin}catch{cleaned.referrer=''}}
+ return cleaned;
+};
+function analyticsPage(){if(analyticsReady&&analyticsAllowed()&&window.umami&&typeof window.umami.track==='function'){try{Promise.resolve(window.umami.track()).catch(()=>{})}catch{}}}
+function analyticsEvent(name){if(analyticsReady&&analyticsAllowed()&&analyticsEvents.has(name)&&window.umami&&typeof window.umami.track==='function'){try{Promise.resolve(window.umami.track(name)).catch(()=>{})}catch{}}}
+function initAnalytics(){
+ const toggle=document.getElementById('privacy-toggle'),status=document.getElementById('privacy-status');
+ if(browserPrivacySignal()){toggle.hidden=true;status.textContent='Analytics is disabled because your browser sends a privacy preference.'}
+ else {
+  let disabled;
+  try{disabled=!!localStorage.getItem(analyticsOptOutKey)}catch{toggle.hidden=true;status.textContent='Analytics is disabled because local storage is unavailable.';return}
+  toggle.textContent=disabled?'Enable analytics on this browser':'Disable analytics on this browser';
+  status.textContent=disabled?'Analytics is disabled on this browser.':'You can disable analytics here at any time.';
+  toggle.addEventListener('click',()=>{try{if(disabled)localStorage.removeItem(analyticsOptOutKey);else localStorage.setItem(analyticsOptOutKey,'1');location.reload()}catch{status.textContent='Your browser prevented saving this preference.'}});
+ }
+ if(location.hostname!=='wa1eed01.github.io'||!location.pathname.startsWith('/bio/')||!analyticsAllowed())return;
+ const tracker=document.createElement('script');
+ tracker.src='https://cloud.umami.is/script.js';
+ tracker.async=true;
+ tracker.setAttribute('data-website-id','93bad86e-68b7-43bd-a63b-1d82b9c5824b');
+ tracker.setAttribute('data-auto-pageview','false');
+ tracker.setAttribute('data-do-not-track','true');
+ tracker.setAttribute('data-exclude-search','true');
+ tracker.setAttribute('data-domains','wa1eed01.github.io');
+ tracker.setAttribute('data-before-send','bioAnalyticsBeforeSend');
+ tracker.onload=()=>{analyticsReady=true;analyticsPage()}; 
+ document.head.appendChild(tracker);
+}
+root.addEventListener('click',e=>{
+ const link=e.target.closest('a[href]');if(!link)return;
+ let u;try{u=new URL(link.href,location.href)}catch{return}
+ if(u.protocol!=='https:'||u.origin===location.origin)return;
+ const host=u.hostname.toLowerCase();
+ const kind=host==='colab.research.google.com'?'open_colab':host==='youtu.be'||host==='youtube.com'||host.endsWith('.youtube.com')?'open_video':/\.pdf$/i.test(u.pathname)?'open_slides':'open_resource';
+ analyticsEvent(kind);
+});
+// Accessible mobile navigation; desktop navigation remains unchanged.
+const mobileHeader=document.querySelector('header');
+const mobileMenuButton=document.getElementById('mobile-menu-toggle');
+const mobileNav=document.getElementById('main-nav');
+const mobileBreakpoint=window.matchMedia('(max-width:820px)');
+function closeMobileMenu(restoreFocus=false){
+  mobileHeader.classList.remove('menu-open');
+  mobileMenuButton.setAttribute('aria-expanded','false');
+  mobileMenuButton.setAttribute('aria-label','Open navigation menu');
+  if(restoreFocus&&mobileBreakpoint.matches) mobileMenuButton.focus();
+}
+function syncMobileMenu(){
+  const active=mobileNav.querySelector('a.active');
+  document.getElementById('mobile-current').textContent=active?active.textContent:'Overview';
+  mobileNav.querySelectorAll('a').forEach(a=>{
+    if(a===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  closeMobileMenu();
+}
+mobileMenuButton.addEventListener('click',()=>{
+  if(mobileHeader.classList.contains('menu-open')){closeMobileMenu();return;}
+  mobileHeader.classList.add('menu-open');
+  mobileMenuButton.setAttribute('aria-expanded','true');
+  mobileMenuButton.setAttribute('aria-label','Close navigation menu');
+  (mobileNav.querySelector('a.active')||mobileNav.querySelector('a')).focus();
+});
+document.getElementById('mobile-menu-scrim').addEventListener('click',()=>closeMobileMenu(true));
+mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMobileMenu(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileHeader.classList.contains('menu-open'))closeMobileMenu(true)});
+mobileBreakpoint.addEventListener('change',()=>closeMobileMenu());
+window.addEventListener('hashchange',()=>{render();syncMobileMenu();analyticsPage()});render();syncMobileMenu();initAnalytics();
+
+</script>
+</body></html>
