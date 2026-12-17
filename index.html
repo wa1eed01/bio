@@ -640,7 +640,7 @@ mobileBreakpoint.addEventListener('change',()=>closeMobileMenu());
 window.addEventListener('hashchange',()=>{render();syncMobileMenu();analyticsPage()});render();syncMobileMenu();initAnalytics();
 
 </script>
-  <style>
+<style>
 #bioLab{box-sizing:border-box;background:var(--bg,#fff);color:var(--ink,#173b3e);border:1px solid var(--line,#aac);border-radius:20px;padding:clamp(16px,4vw,32px);width:min(760px,96vw);max-height:90dvh;overflow:auto}
 #bioLab::backdrop{background:#071b22ac}
 #bioLab .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -673,5 +673,114 @@ function dna(s){
   s=s.toUpperCase().replace(/\s+/g,'');
   if(!s||!/^[ACGTN]+$/.test(s))throw Error('Enter DNA using A, C, G, T or N.');
   return s;
+}
+const bases='TCAG', aa='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+function translate(s,frame){
+  let out='';
+  for(let i=frame;i+2<s.length;i+=3){
+    const x=bases.indexOf(s[i]),y=bases.indexOf(s[i+1]),z=bases.indexOf(s[i+2]);
+    out+=x<0||y<0||z<0?'X':aa[x*16+y*4+z];
+  }
+  return out;
+}
+function gc(s){
+  const known=s.replace(/N/g,'').length;
+  return known ? ((s.match(/[GC]/g)||[]).length/known*100).toFixed(2)+'%' : 'N/A';
+}
+function reverseComplement(s){return [...s].reverse().map(c=>({A:'T',T:'A',C:'G',G:'C',N:'N'})[c]).join('')}
+function align(a,b){
+  const m=a.length,n=b.length;
+  let d=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=0;i<=m;i++)d[i][0]=-2*i;
+  for(let j=0;j<=n;j++)d[0][j]=-2*j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.max(d[i-1][j-1]+(a[i-1]===b[j-1]?2:-1),d[i-1][j]-2,d[i][j-1]-2);
+  let x='',y='',i=m,j=n;
+  while(i||j){
+    if(i&&j&&d[i][j]===d[i-1][j-1]+(a[i-1]===b[j-1]?2:-1)){x=a[--i]+x;y=b[--j]+y}
+    else if(i&&d[i][j]===d[i-1][j]-2){x=a[--i]+x;y='-'+y}
+    else{x='-'+x;y=b[--j]+y}
+  }
+  return {x,y,score:d[m][n],matches:[...x].map((c,k)=>c===y[k]?'|':' ').join('')};
+}
+function parseReads(s){
+  let lines=s.trim().split(/\r?\n/),records=[];
+  if(lines[0].startsWith('>')){
+    let current=null;
+    for(let line of lines){
+      if(line.startsWith('>')){if(current)records.push({...current,seq:dna(current.seq)});current={id:line.slice(1).trim(),seq:''}}
+      else if(current)current.seq+=line;
+    }
+    if(current)records.push({...current,seq:dna(current.seq)});
+  }else if(lines[0].startsWith('@')){
+    if(lines.length%4)throw Error('Use standard four-line FASTQ records.');
+    for(let i=0;i<lines.length;i+=4){
+      if(!lines[i].startsWith('@')||!lines[i+2].startsWith('+'))throw Error('Invalid FASTQ header or separator.');
+      const seq=dna(lines[i+1]),q=lines[i+3];
+      if(q.length!==seq.length||!/^[!-~]+$/.test(q))throw Error('Invalid FASTQ quality string.');
+      const mean=[...q].reduce((a,c)=>a+c.charCodeAt(0)-33,0)/q.length;
+      records.push({id:lines[i].slice(1).trim(),seq,quality:mean.toFixed(2)});
+    }
+  }else throw Error('Input must be FASTA (>) or FASTQ (@).');
+  if(records.some(r=>!r.id))throw Error('Each record needs a name.');return records;
+}
+const box=document.getElementById('bioLab'),get=id=>box.querySelector('#bio'+id),work=get('Work');
+function openLab(e){e.preventDefault();box.showModal();box.scrollTop=0}
+const nav=document.querySelector('#main-nav');
+if(nav){const link=document.createElement('a');link.href='#sequence-lab';link.textContent='Lab';link.onclick=openLab;nav.append(link)}
+const sidebar=document.getElementById('sidebar');
+if(sidebar){const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Sequence lab';btn.onclick=openLab;sidebar.insertBefore(btn,sidebar.querySelector('.side-bottom'))}
+get('Close').onclick=()=>box.close();
+const examples=[['ATGGCTTACGAATGA',''],['ACGTAC','ACTAC'],['>Example_A\nACGTAC\n>Example_B\nGGCCAA','']];
+const reads='@Example_1\nACGT\n+\nIIII\n@Example_2\nGGCA\n+\n5555';
+const tasks=[
+[['What is the GC percentage of AAGC?','50','Two of four bases are G or C.'],['What is the reverse complement of AGTC?','GACT','Complement the bases, then reverse their order.'],['Translate ATGGCTTAA in frame +1. Use * for stop.','MA*','ATG gives M, GCT gives A and TAA is a stop.']],
+[['Score ACGT aligned with AGT using one gap.','4','Three matches and one gap give 6 − 2.'],['How many identical columns are in ACG and ATG without gaps?','2','The first and last columns match.']],
+[['How many records are in the FASTA example?','2','Each record begins with a > header.'],['What is the mean Phred+33 score of IIII?','40','The character I has ASCII value 73. Subtract 33.']]];
+let mode=0,question=0;
+function ask(){get('Prompt').textContent=tasks[mode][question][0];get('Hint').textContent='';get('Answer').value=''}
+get('Check').onclick=()=>{const [,a,why]=tasks[mode][question],x=get('Answer').value.trim().toUpperCase().replace(/%$/,'').trim();get('Hint').textContent=x===a?'Correct. '+why:'Try again. '+why};
+get('Next').onclick=()=>{question=(question+1)%tasks[mode].length;ask()};
+const tabs=[...box.querySelectorAll('.tabs button')];
+function show(i){
+ mode=i;question=0;ask();tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ work.innerHTML='<label for="bioA">'+['Coding DNA strand (5′ → 3′)','Sequence A','Paste records'][i]+'</label><textarea spellcheck="false" id="bioA" rows="'+(i===2?6:2)+'" maxlength="50000"></textarea>'+
+ (i===1?'<label for="bioB">Sequence B</label><textarea id="bioB" spellcheck="false" rows="2" maxlength="500"></textarea>':i===0?'<label>Reading frame <select id="bioFrame"><option value="0">+1</option><option value="1">+2</option><option value="2">+3</option></select></label>':'<label>Open a text file (up to 50 KB) <input type="file" id="bioFile" accept=".fa,.fasta,.fq,.fastq,.txt,.fna"></label>')+
+ '<small>'+['A, C, G, T and N. GC excludes N. Translation uses the standard code and shows every complete codon. * means stop and X means unknown.','Needleman–Wunsch global alignment. Match +2, mismatch −1, gap −2. Up to 500 A, C, G or T bases per strand.','DNA FASTA or four-line FASTQ (Phred+33). GC excludes N. Up to 50,000 characters.'][i]+'</small>'+
+ '<div class="bar"><button class="go" id="bioRun">'+['Analyse DNA','Align sequences','Read records'][i]+'</button><button id="bioDemo">'+(i===2?'FASTA example':'Reset example')+'</button>'+(i===2?'<button id="bioFastq">FASTQ example</button>':'')+'</div><section id="bioResult" aria-live="polite"></section>';
+ const a=get('A'),b=get('B'),result=get('Result'),frame=get('Frame');
+ function run(){
+ result.replaceChildren();
+ try{
+ const out=document.createElement('pre');
+ if(i===0){
+ const s=dna(a.value),f=Number(frame.value),counts=[...'ACGTN'].map(c=>s.split(c).length-1);
+ const bar=document.createElement('div');bar.className='viz';bar.setAttribute('aria-hidden','true');
+ counts.forEach((n,k)=>{const piece=document.createElement('div');piece.style.width=n/s.length*100+'%';piece.style.background=['#38bda3','#769de0','#e7b04e','#e37e83','#999'][k];bar.append(piece)});
+ const title=document.createElement('strong');title.textContent=s.length+' bases   •   GC '+gc(s);result.append(title,bar);
+ out.textContent=counts.map((n,k)=>'ACGTN'[k]+' '+n).join('   ')+'\n\nRNA (5′ → 3′)\n'+s.replace(/T/g,'U')+'\n\nReverse complement (5′ → 3′)\n'+reverseComplement(s)+'\n\nTranslation (frame +'+(f+1)+')\n'+(translate(s,f)||'No complete codon');
+ }else if(i===1){
+ const x=dna(a.value),y=dna(b.value);if(x.length>500||y.length>500||x.includes('N')||y.includes('N'))throw Error('Use 1–500 unambiguous DNA bases per strand.');
+ const z=align(x,y),n=z.matches.replace(/ /g,'').length;
+ out.className='scroll';out.textContent='Score '+z.score+'   Identity '+(100*n/z.x.length).toFixed(1)+'%\n'+n+' matches in '+z.x.length+' columns\n\n'+z.x+'\n'+z.matches+'\n'+z.y;
+ }else{
+ const records=parseReads(a.value);out.textContent=records.length+' records   •   '+records.reduce((sum,r)=>sum+r.seq.length,0)+' bases\n\n'+records.map(r=>r.id+'\n'+r.seq.length+' bases   GC '+gc(r.seq)+(r.quality?'   Mean Q '+r.quality:'')).join('\n\n');
+ }
+ result.append(out);
+ }catch(err){result.textContent=err.message}
+ }
+ function demo(){a.value=examples[i][0];if(b)b.value=examples[i][1];if(frame)frame.value='0';if(get('File'))get('File').value='';run()}
+ get('Run').onclick=run;get('Demo').onclick=demo;
+ if(frame)frame.onchange=run;
+ for(const t of [a,b])if(t)t.oninput=()=>{result.textContent='Input changed. Run again to update results.'};
+ if(i===2){
+ get('Fastq').onclick=()=>{a.value=reads;get('File').value='';run()};
+ get('File').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50000){result.textContent='Choose a file up to 50 KB.';return}try{a.value=await file.text();run()}catch{result.textContent='Could not open this file.'}};
+ }
+ demo();
+}
+tabs.forEach((t,i)=>t.onclick=()=>show(i));show(0);
+})();
+</script>
+
 
 </body></html>
