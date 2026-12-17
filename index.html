@@ -781,6 +781,68 @@ function show(i){
 tabs.forEach((t,i)=>t.onclick=()=>show(i));show(0);
 })();
 </script>
-
-
+<!-- BioTutor start -->
+<style>
+#btOpen{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;z-index:40;border:1px solid #85ddc5;border-radius:28px;background:#153f42;color:#c2f7e7;padding:13px 20px;box-shadow:0 5px 18px #0002;font:600 15px system-ui;cursor:pointer}
+#btPanel{width:min(430px,94vw);max-height:88dvh;overflow:auto;margin:auto 3vw 4vh auto;background:var(--bg,#fff);color:var(--ink,#123);border:1px solid var(--line,#ccc);border-radius:22px;padding:20px;font:15px/1.5 system-ui}
+#btPanel::backdrop{background:#071b2270}
+#btPanel button{font:inherit;cursor:pointer;padding:8px 12px;border-radius:12px;border:1px solid var(--line,#aaa);color:inherit;background:transparent}
+#btPanel button:disabled{opacity:.5}
+#btPanel .btRow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#btPanel small{display:block;margin:10px 0;color:var(--muted,#586870)}
+#btPanel textarea{width:100%;background:transparent;color:inherit;border:1px solid var(--line,#999);font:16px/1.5 system-ui;padding:10px;border-radius:10px;margin:10px 0}
+#btPanel #btSend{background:#a9e8d5;color:#173f40;font-weight:650}
+#btReply{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#btPanel input{width:auto}
+</style>
+<button id="btOpen" type="button" aria-haspopup="dialog">✦ BioTutor</button>
+<dialog id="btPanel" aria-labelledby="btTitle">
+<div class="btRow"><strong id="btTitle">BioTutor AI · Beta</strong><button type="button" id="btClose">Close</button></div>
+<small>Ask in English or Arabic. Each question stands alone. Answers use selected January 2026 study notes and may contain errors. Check the source.</small>
+<div class="btRow"><button id="btExplain">Explain a concept</button><button id="btQuiz">Quiz me</button><button id="btWhy">Explain my mistake</button></div>
+<form id="btForm">
+<textarea required dir="auto" rows="4" id="btQ" maxlength="1200" aria-label="Question" placeholder="How does local alignment differ from global alignment?"></textarea>
+<details><summary>Privacy &amp; limits</summary><small>Saudi Arabia pilot. Up to 5 requests per network address daily, shared on some networks. Site limit 100. Attempts may count even on errors. Cloudflare processes your connection. The app stores a daily keyed network hash and counter, cleared on a later day's request. It does not save messages in its database. Google may review prompts and responses to improve its services. Avoid private, patient or genomic data. No quiz history or notes are attached automatically. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google terms</a></small></details>
+<label><input type="checkbox" id="btAge" required> I am 18+ and agree to send this question through Cloudflare to Google Gemini, which may use it to improve its services.</label>
+<div class="btRow" style="margin-top:12px"><button type="button" id="btClear">Clear</button><button id="btSend">Ask BioTutor</button></div>
+</form>
+<p id="btReply" dir="auto" role="status"></p><div id="btSource"></div>
+</dialog>
+<script>
+(()=>{
+const endpoint="https://biotutor.waleedt2018a.workers.dev";
+const el=id=>document.getElementById("bt"+id), panel=el("Panel"), q=el("Q"),reply=el("Reply"),src=el("Source");
+const base="https://kaust-academy.github.io/2026_Introduction_To_BI/";
+const files=["Day_1_draft_1.pdf","Day_2_draft_corrected.pdf","Day_3_draft_1.pdf","Day_4_draft_1.pdf"];
+el("Open").onclick=()=>{panel.showModal();q.focus()};
+el("Close").onclick=()=>panel.close();
+const fill=s=>{if(!q.value.trim())q.value=s;q.focus()};
+el("Explain").onclick=()=>fill("Explain global vs local alignment using a short example.");
+el("Quiz").onclick=()=>fill("Give me one multiple-choice question about the transcriptome.");
+el("Why").onclick=()=>fill("Explain the reasoning behind this practice question. Paste the question and your reasoning here: ");
+el("Clear").onclick=()=>{q.value="";reply.textContent="";src.replaceChildren();el("Age").checked=false;q.focus()};
+function addLink(label,url){const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="block";src.append(a)}
+el("Form").onsubmit=async e=>{
+ e.preventDefault();if(!el("Age").checked||!q.value.trim()||el("Send").disabled)return;
+ src.replaceChildren();
+ if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(endpoint)){reply.textContent="The tutor is not connected yet.";return}
+ reply.textContent="Checking the study notes…";
+ const controls=panel.querySelectorAll("form button,textarea,input,.btRow button:not(#btClose)");
+ controls.forEach(b=>b.disabled=true);
+ try{
+ const r=await fetch(endpoint.replace(/\/$/,"")+"/ask",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:q.value.trim(),adult:el("Age").checked}),signal:AbortSignal.timeout(32000)});
+ const data=await r.json();
+ if(!r.ok){reply.textContent=data.error||"Please try again later.";return}
+ reply.textContent=data.answer;
+ if(data.source){const [d,p]=data.source;if(files[d-1]){
+ if(p)addLink("Check Day "+d+" · PDF page "+p,base+"Slides/"+files[d-1]+"#page="+p);
+ addLink("Day "+d+" materials and Colab links",base+"day"+d+".html");
+ }}
+ const note=document.createElement("small");note.textContent=data.left+" network requests remaining today.";src.append(note);
+ }catch{reply.textContent="Could not reach BioTutor. Check your connection or try later."}
+ finally{controls.forEach(b=>b.disabled=false);reply.scrollIntoView({block:"nearest"})}
+};
+})();
+</script>
+<!-- BioTutor end -->
 </body></html>
