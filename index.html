@@ -640,4 +640,38 @@ mobileBreakpoint.addEventListener('change',()=>closeMobileMenu());
 window.addEventListener('hashchange',()=>{render();syncMobileMenu();analyticsPage()});render();syncMobileMenu();initAnalytics();
 
 </script>
+  <style>
+#bioLab{box-sizing:border-box;background:var(--bg,#fff);color:var(--ink,#173b3e);border:1px solid var(--line,#aac);border-radius:20px;padding:clamp(16px,4vw,32px);width:min(760px,96vw);max-height:90dvh;overflow:auto}
+#bioLab::backdrop{background:#071b22ac}
+#bioLab .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#bioLab h2{margin:0;font-size:1.5rem}
+#bioLab small{color:var(--muted);display:block;margin:6px 0 16px}
+#bioLab :is(input,select,textarea,button){font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#abc);border-radius:10px;padding:9px 12px;max-width:100%}
+#bioLab option{background:var(--bg);color:var(--ink)}
+#bioLab textarea,#bioLab pre{display:block;width:100%;font:15px/1.6 monospace;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#bioLab button{cursor:pointer;font-weight:600}
+#bioLab .go,#bioLab button[aria-pressed=true]{background:#a9e8d5;color:#133c3d;border-color:#a9e8d5}
+#bioLab .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;font-size:14px}
+#bioLab section{border:1px solid var(--line,#abc);padding:14px;border-radius:14px;margin-top:14px}
+#bioLab [hidden]{display:none}
+#bioLab label{display:block;margin:10px 0}
+#bioLab .viz{height:12px;display:flex;overflow:hidden;border-radius:8px;margin:10px 0}
+#bioLab .scroll{overflow:auto;white-space:pre}
+</style>
+<dialog id="bioLab" aria-labelledby="bioTitle">
+<div class="bar"><h2 id="bioTitle">Sequence lab</h2><button id="bioClose" aria-label="Close lab">Close</button></div>
+<small>Practice with short examples. Inputs stay in this tab. Use non-sensitive training data only.</small>
+<div class="tabs"><button>DNA &amp; protein</button><button>Alignment</button><button>FASTA / FASTQ</button></div>
+<div id="bioWork"></div>
+<section><strong>Quick challenge</strong><p id="bioPrompt"></p><div class="bar"><input id="bioAnswer" aria-label="Challenge answer" placeholder="Your answer"><button id="bioCheck">Check answer</button><button id="bioNext">Next</button></div><p role="status" id="bioHint"></p></section>
+</dialog>
+<script>
+(()=>{
+'use strict';
+
+function dna(s){
+  s=s.toUpperCase().replace(/\s+/g,'');
+  if(!s||!/^[ACGTN]+$/.test(s))throw Error('Enter DNA using A, C, G, T or N.');
+  return s;
+
 </body></html>
